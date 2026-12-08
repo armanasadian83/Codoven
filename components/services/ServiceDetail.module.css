@@ -1,0 +1,183 @@
+.page { min-width: 0; width: 100%; }
+.heroBand { background: var(--pale); }
+.breadcrumbs { padding-top: 25px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: 9px; }
+.breadcrumbs a:hover { color: var(--link); }
+.breadcrumbs [aria-current] { color: var(--ink); font-weight: 650; }
+.hero { display: grid; grid-template-columns: 1.07fr 1fr; align-items: center; gap: 58px; padding-block: 34px 52px; }
+.heroCopy h1 { font-size: clamp(34px, 3.3vw, 46px); font-weight: 850; line-height: 1.6; letter-spacing: -0.8px; text-wrap: balance; }
+.tagline { margin-top: 16px; font-size: 22px; font-weight: 750; line-height: 1.85; text-wrap: balance; }
+.intro { margin-top: 18px; color: #435765; font-size: 17px; line-height: 2.05; }
+.heroActions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+.heroActions a { font-size: 14px; padding-inline: 21px; }
+.flowPanel { padding: 28px 27px; border: 1px solid #dfeaf1; border-radius: 22px; background: #fff; }
+.flowPanel h2 { margin-bottom: 24px; font-size: 21px; font-weight: 800; line-height: 1.8; }
+.flowList { display: grid; gap: 21px; list-style: none; margin: 0; padding: 0; }
+.flowStep { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 14px; }
+.flowStep:not(:last-child)::after { position: absolute; z-index: 0; inset-inline-start: 24px; top: 48px; bottom: -21px; border-inline-start: 1px dashed #81d4fa; content: ""; }
+.flowIcon { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e3f5fd; color: var(--link); }
+.flowStep h3 { font-size: 16px; font-weight: 750; line-height: 1.8; }
+.flowStep h3 span { margin-inline-end: 2px; }
+.flowStep p { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+.sectionNav { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid #e4e9ed; background: #fffffff5; }
+.sectionNavInner { display: flex; align-items: center; overflow-x: auto; scrollbar-width: thin; }
+.sectionNav a { display: flex; flex: 1 0 auto; justify-content: center; align-items: center; min-height: 68px; padding: 17px 24px; color: #4a5b68; font-size: 15px; font-weight: 650; white-space: nowrap; }
+.sectionNav a + a { border-inline-start: 1px solid #e7ecef; }
+.sectionNav a:hover { color: var(--link); background: #f3fbff; }
+.anchor { scroll-margin-top: 96px; }
+.useCases { display: grid; grid-template-columns: 1fr 1.05fr; gap: 85px; align-items: start; padding-block: 70px 58px; }
+.sectionIntro h2, .capabilities > h2, .deliveryBand h2, .outputs h2, .startInner h2, .relatedHeading h2 { font-size: 32px; font-weight: 800; line-height: 1.75; letter-spacing: -0.5px; text-wrap: balance; }
+.sectionIntro > p { margin-top: 18px; font-size: 17px; line-height: 2.05; color: var(--muted); }
+.context { display: grid; gap: 14px; margin: 25px 0 0; }
+.context > div { display: grid; grid-template-columns: 83px 1fr; gap: 12px; font-size: 13px; line-height: 1.9; }
+.context dt { color: var(--link); font-weight: 700; }
+.context dd { margin: 0; color: #536775; }
+.caseList { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.caseList li { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.caseList li:last-child { padding-bottom: 0; border-bottom: 0; }
+.caseNumber { display: grid; flex-shrink: 0; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e5f6fe; color: var(--link); font-weight: 750; font-size: 16px; }
+.caseList h3, .capability h3 { font-size: 20px; font-weight: 750; line-height: 1.8; }
+.caseList p, .capability p { margin-top: 6px; color: var(--muted); font-size: 16px; line-height: 1.95; }
+.capabilities { padding-block: 36px 68px; border-top: 1px solid var(--line); }
+.capabilityGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 65px; margin-top: 32px; }
+.capability { display: flex; align-items: flex-start; gap: 14px; }
+.checkIcon { display: grid; flex-shrink: 0; place-items: center; width: 29px; height: 29px; margin-top: 3px; border-radius: 50%; background: #dff3fd; color: var(--link); }
+.deliveryBand { padding-block: 54px 58px; background: var(--pale); }
+.executionSteps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 34px 0 0; padding: 0; list-style: none; }
+.executionSteps::before { position: absolute; inset-inline: 12.5%; top: 22px; height: 1px; background: #c2d7e2; content: ""; }
+.executionSteps li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.executionNumber { position: relative; z-index: 1; display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 17px; border-radius: 50%; background: var(--blue); font-size: 20px; font-weight: 750; }
+.executionSteps li > svg { margin-bottom: 12px; }
+.executionSteps h3 { font-size: 20px; font-weight: 750; line-height: 1.8; }
+.executionSteps p { margin-top: 8px; color: #536775; font-size: 15px; line-height: 1.95; }
+.outputs { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; padding-block: 64px; }
+.deliverables { display: grid; gap: 18px; margin: 24px 0 0; padding: 0; list-style: none; }
+.deliverables li { display: flex; align-items: flex-start; gap: 13px; font-size: 17px; line-height: 1.9; }
+.integrationPanel { padding: 27px 28px; border: 1px solid #c9dfe9; border-radius: 20px; background: #f1faff; }
+.integrationPanel h3 { font-size: 24px; font-weight: 800; line-height: 1.8; text-wrap: balance; }
+.integrationPanel > p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.95; }
+.integrationPanel ul { margin: 18px 0 0; padding: 0; list-style: none; }
+.integrationPanel li { display: flex; gap: 13px; align-items: center; padding-block: 14px; font-size: 15px; line-height: 1.9; }
+.integrationPanel li + li { border-top: 1px solid #d7e4ea; }
+.integrationPanel li:last-child { padding-bottom: 0; }
+.integrationPanel li svg { color: var(--link); }
+.faqSection { display: grid; grid-template-columns: 0.85fr 1.15fr; align-items: start; gap: 68px; padding-block: 8px 65px; }
+.sectionIcon { margin-bottom: 13px; color: #68c9f1; }
+.faqList { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; }
+.faqList details + details { border-top: 1px solid var(--line); }
+.faqList summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 21px; font-size: 16px; font-weight: 700; line-height: 1.9; list-style: none; cursor: pointer; }
+.faqList summary::-webkit-details-marker { display: none; }
+.faqList summary::marker { content: ""; }
+.faqList summary:focus-visible { outline: 2px solid var(--link); outline-offset: -4px; }
+.faqList summary svg { color: var(--link); transition: transform 160ms ease; }
+.faqList details[open] summary svg { transform: rotate(45deg); }
+.faqList details > p { padding: 0 21px 20px; color: var(--muted); font-size: 15px; line-height: 2.05; }
+.startBand { padding-block: 38px; background: var(--pale); }
+.startInner { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 50px; }
+.startInner h2 { font-size: 29px; }
+.startInner p { margin-top: 10px; color: #536775; font-size: 16px; line-height: 1.95; }
+.related { padding-block: 50px; }
+.relatedHeading { display: flex; align-items: center; gap: 13px; }
+.relatedHeading > svg { color: #68c9f1; }
+.related > p { margin-top: 10px; color: var(--muted); font-size: 16px; line-height: 1.95; }
+.relatedList { overflow: hidden; margin-top: 25px; border: 1px solid var(--line); border-radius: 17px; }
+.relatedList > a { display: flex; align-items: center; gap: 20px; padding: 20px 24px; }
+.relatedList > a + a { border-top: 1px solid var(--line); }
+.relatedList > a > svg { color: var(--link); }
+.relatedList > a > svg:last-child { margin-inline-start: auto; }
+.relatedList > a:hover { background: #f7fcff; }
+.relatedList h3 { font-size: 18px; font-weight: 750; line-height: 1.8; }
+.relatedList p { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.backToCatalog { display: inline-flex; align-items: center; gap: 12px; min-height: 40px; margin-top: 18px; color: var(--link); font-size: 14px; font-weight: 650; }
+@media (max-width: 1100px) {
+  .hero { gap: 30px; }
+  .heroCopy h1 { font-size: 38px; }
+  .tagline { font-size: 21px; }
+  .useCases { gap: 45px; }
+  .outputs { gap: 35px; }
+  .faqSection { gap: 35px; }
+}
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 35px; padding-block: 28px 40px; }
+  .heroCopy { max-width: 680px; }
+  .flowPanel { max-width: 680px; width: 100%; }
+  .useCases { gap: 28px; }
+  .sectionIntro h2, .capabilities > h2, .deliveryBand h2, .outputs h2, .relatedHeading h2 { font-size: 29px; }
+  .executionSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 35px; }
+  .executionSteps::before { display: none; }
+}
+@media (max-width: 800px) {
+  .useCases, .outputs, .faqSection, .startInner { grid-template-columns: 1fr; gap: 30px; }
+  .useCases { padding-block: 48px; }
+  .caseList { gap: 20px; }
+  .context { max-width: 600px; }
+  .outputs { padding-block: 45px; }
+  .faqSection { padding-bottom: 45px; }
+  .startInner { gap: 22px; }
+  .startInner h2 { font-size: 27px; }
+}
+@media (max-width: 640px) {
+  .breadcrumbs { padding-top: 18px; }
+  .breadcrumbs ol { font-size: 11px; gap: 6px; }
+  .breadcrumbs li { gap: 5px; }
+  .heroCopy h1 { font-size: 32px; letter-spacing: -0.5px; }
+  .tagline { font-size: 20px; margin-top: 12px; }
+  .intro { font-size: 15px; margin-top: 14px; }
+  .heroActions { gap: 10px; margin-top: 23px; }
+  .heroActions a { font-size: 13px; padding-inline: 17px; }
+  .flowPanel { padding: 22px 18px; border-radius: 18px; }
+  .flowPanel h2 { font-size: 19px; margin-bottom: 22px; }
+  .flowStep { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+  .flowIcon { width: 42px; height: 42px; }
+  .flowStep:not(:last-child)::after { inset-inline-start: 21px; top: 42px; }
+  .flowStep h3 { font-size: 15px; }
+  .flowStep p { font-size: 13px; }
+  .sectionNav a { min-height: 57px; padding: 14px 18px; font-size: 13px; }
+  .sectionNavInner { width: 100%; }
+  .sectionNav a + a { border-inline-start: 0; }
+  .anchor { scroll-margin-top: 78px; }
+  .sectionIntro h2, .capabilities > h2, .deliveryBand h2, .outputs h2, .relatedHeading h2 { font-size: 26px; }
+  .sectionIntro > p { font-size: 15px; margin-top: 13px; }
+  .context > div { grid-template-columns: 75px 1fr; gap: 9px; font-size: 12px; }
+  .caseList h3, .capability h3 { font-size: 18px; }
+  .caseList p, .capability p { font-size: 15px; }
+  .caseList li { gap: 12px; }
+  .caseNumber { width: 31px; height: 31px; font-size: 14px; }
+  .capabilities { padding-block: 30px 43px; }
+  .capabilityGrid { grid-template-columns: 1fr; gap: 25px; margin-top: 24px; }
+  .capability { gap: 11px; }
+  .deliveryBand { padding-block: 38px; }
+  .executionSteps { gap: 28px 22px; margin-top: 25px; }
+  .executionSteps h3 { font-size: 18px; }
+  .executionSteps p { font-size: 14px; }
+  .executionSteps li > svg { width: 25px; }
+  .executionNumber { width: 40px; height: 40px; font-size: 18px; margin-bottom: 12px; }
+  .deliverables { margin-top: 20px; gap: 16px; }
+  .deliverables li { font-size: 15px; gap: 11px; }
+  .integrationPanel { padding: 22px 20px; border-radius: 17px; }
+  .integrationPanel h3 { font-size: 22px; }
+  .integrationPanel > p { font-size: 14px; }
+  .integrationPanel li { font-size: 14px; }
+  .faqList summary { font-size: 14px; padding: 15px 16px; gap: 13px; }
+  .faqList details > p { padding: 0 16px 17px; font-size: 14px; }
+  .startBand { padding-block: 30px; }
+  .startInner h2 { font-size: 25px; }
+  .startInner p { font-size: 15px; }
+  .related { padding-block: 38px; }
+  .related > p { font-size: 15px; }
+  .relatedList { margin-top: 20px; }
+  .relatedList > a { gap: 13px; padding: 18px 16px; align-items: flex-start; }
+  .relatedList > a > svg { width: 24px; margin-top: 4px; }
+  .relatedList h3 { font-size: 16px; }
+  .relatedList p { font-size: 13px; }
+}
+@media (max-width: 400px) {
+  .heroActions { flex-direction: column; align-items: stretch; }
+  .executionSteps { grid-template-columns: 1fr; gap: 28px; }
+  .executionSteps li { align-items: flex-start; text-align: start; }
+  .executionSteps p { max-width: 350px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqList summary svg { transition: none; }
+}

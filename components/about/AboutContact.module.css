@@ -1,0 +1,78 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 70px;
+  padding-block: 64px 70px;
+  background: #fff;
+  scroll-margin-top: 24px;
+}
+.intro h2 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.8;
+  letter-spacing: -0.75px;
+}
+.intro p {
+  max-width: 410px;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 2.1;
+}
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 11px 22px;
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  background: var(--blue);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+  transition: background 160ms ease;
+}
+.contactLink:hover {
+  background: #6bcaf5;
+}
+.details {
+  min-width: 0;
+  margin: 0;
+}
+.field {
+  min-height: 70px;
+  padding-block: 14px 12px;
+  border-bottom: 1px solid #d9e3ea;
+}
+.field dt {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+.field dd {
+  min-height: 15px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+@media (max-width: 1100px) {
+  .section { gap: 45px; }
+  .intro h2 { font-size: 29px; }
+}
+@media (max-width: 760px) {
+  .section { grid-template-columns: 1fr; gap: 30px; padding-block: 42px 45px; }
+  .intro h2 { font-size: 28px; }
+  .intro p { max-width: 530px; margin-top: 12px; font-size: 14px; }
+  .contactLink { min-height: 46px; margin-top: 23px; padding-inline: 18px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contactLink { transition: none; }
+}

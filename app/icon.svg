@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="4 -46 383 383" version="1.1">
+  <title>Codoven icon</title>
+  <desc>Editable blue folded-ribbon monogram with a transparent background.</desc>
+  <defs>
+    <linearGradient id="g-body" gradientUnits="userSpaceOnUse" x1="27.69585" y1="190.85022" x2="199.49481" y2="166.54398">
+      <stop offset="0" stop-color="#46b9ff" />
+      <stop offset="1" stop-color="#0058dc" />
+    </linearGradient>
+    <linearGradient id="g-upper_fold" gradientUnits="userSpaceOnUse" x1="106.9545" y1="123.15296" x2="68.84937" y2="67.10557">
+      <stop offset="0" stop-color="#076bd5" />
+      <stop offset="1" stop-color="#003ea6" />
+    </linearGradient>
+    <linearGradient id="g-top" gradientUnits="userSpaceOnUse" x1="202.74845" y1="18.25516" x2="143.95564" y2="134.53783">
+      <stop offset="0" stop-color="#86eefb" />
+      <stop offset="1" stop-color="#37b7fc" />
+    </linearGradient>
+    <linearGradient id="g-lower_fold" gradientUnits="userSpaceOnUse" x1="200.88237" y1="157.1157" x2="222.40352" y2="260.03363">
+      <stop offset="0" stop-color="#1e8bfc" />
+      <stop offset="1" stop-color="#00257f" />
+    </linearGradient>
+    <linearGradient id="g-right" gradientUnits="userSpaceOnUse" x1="261.0303" y1="104.21192" x2="290.93813" y2="257.52531">
+      <stop offset="0" stop-color="#73e8fb" />
+      <stop offset="1" stop-color="#0088fc" />
+    </linearGradient>
+  </defs>
+  <path id="silhouette" d="M91 29H224L268 75 233 122 198 84H140L91 134V174L125 208H180L211 155 240 197 298 97H363L268 262H90L28 193V102L44 84Z" fill="url(#g-body)" />
+  <polygon id="body" points="28,102 44,84 91,134 91,174 125,208 180,208 213,262 90,262 28,193" fill="url(#g-body)" />
+  <polygon id="upper_fold" points="44,84 140,84 91,134" fill="url(#g-upper_fold)" />
+  <polygon id="top" points="44,84 91,29 224,29 268,75 233,122 198,84" fill="url(#g-top)" />
+  <polygon id="lower_fold" points="180,208 211,155 240,197 213,262" fill="url(#g-lower_fold)" />
+  <polygon id="right" points="213,262 240,197 298,97 363,97 268,262" fill="url(#g-right)" />
+</svg>

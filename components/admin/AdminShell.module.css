@@ -1,0 +1,78 @@
+.shell {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  flex: 1;
+  min-height: 100svh;
+  background: #f3f8fc;
+  color: #172a3c;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  padding: 32px 16px 24px;
+  border-inline-end: 1px solid #dfe8ee;
+  background: #fff;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 30px;
+}
+.brand :global(.wordmark) { gap: 2px; font-size: 30px; }
+.brand :global(.wordmark-icon) { width: 43px; height: auto; }
+.brandCaption { color: #74828e; font-size: 13px; }
+.navigation { display: grid; gap: 8px; }
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 53px;
+  padding: 12px 17px;
+  border-radius: 12px;
+  color: #526371;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .18s ease, color .18s ease;
+}
+.navLink:hover { background: #f4f8fb; color: #17688f; }
+.navLink.active { background: #e0f3fd; color: #12618a; }
+.websiteLink {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: auto;
+  padding: 12px 17px;
+  color: #17688f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.websiteLink:hover { color: #124e6a; text-decoration: underline; text-underline-offset: 5px; }
+.main { min-width: 0; padding: 24px 30px 36px; }
+.main:focus { outline: none; }
+@media(min-width: 1600px) { .main { padding: 28px 42px 44px; } }
+@media(max-width: 1050px) {
+  .shell { grid-template-columns: 210px minmax(0, 1fr); }
+  .sidebar { padding-inline: 12px; }
+  .main { padding-inline: 22px; }
+  .brand :global(.wordmark) { font-size: 27px; }
+}
+@media(max-width: 760px) {
+  .shell { display: flex; flex-direction: column; }
+  .sidebar { position: static; height: auto; padding: 16px 16px 12px; border-inline-end: 0; border-bottom: 1px solid #dfe8ee; }
+  .brand { align-items: flex-start; align-self: flex-start; gap: 3px; padding: 0 0 16px; }
+  .brand :global(.wordmark) { font-size: 25px; }
+  .brand :global(.wordmark-icon) { width: 34px; }
+  .brandCaption { margin-inline-start: 39px; font-size: 11px; }
+  .navigation { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .navLink { justify-content: center; gap: 7px; min-height: 46px; padding: 9px 5px; font-size: 12px; }
+  .navLink svg { width: 18px; height: 18px; }
+  .websiteLink { position: absolute; top: 25px; left: 18px; gap: 5px; margin: 0; padding: 4px; font-size: 11px; }
+  .websiteLink svg { width: 16px; height: 16px; }
+  .main { padding: 18px 16px 28px; }
+}
+@media(prefers-reduced-motion: reduce) { .navLink { transition: none; } }

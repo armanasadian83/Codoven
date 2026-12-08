@@ -1,0 +1,281 @@
+.hero {
+  padding: 66px 0 70px;
+  background: var(--pale);
+}
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 80px;
+}
+.hero h1 {
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.65;
+  letter-spacing: -1.4px;
+}
+.hero h1 span {
+  display: block;
+  color: var(--link);
+}
+.heroCopy > p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 2.15;
+}
+.contactLink,
+.serviceLink,
+.primaryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  border: 1px solid var(--link);
+  border-radius: 11px;
+  color: var(--link);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.8;
+  transition: background 180ms, border-color 180ms, color 180ms;
+}
+.contactLink {
+  display: flex;
+  width: fit-content;
+  margin-top: 24px;
+  margin-inline-start: auto;
+  padding: 11px 20px;
+  background: #fff;
+  font-size: 14px;
+}
+.contactLink:hover,
+.serviceLink:hover {
+  border-color: #9bd8f3;
+  background: #eaf7fe;
+}
+.collection {
+  padding-block: 55px 64px;
+}
+.collectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 30px;
+}
+.collectionHeading h2 {
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.7;
+  letter-spacing: -0.75px;
+}
+.collectionHeading > p {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.serviceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.serviceList > li {
+  border-top: 1px solid #dfe5e9;
+}
+.serviceList > li:last-child {
+  border-bottom: 1px solid #dfe5e9;
+}
+.serviceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr) auto;
+  align-items: center;
+  gap: 30px;
+  min-height: 192px;
+  padding: 35px 0;
+  scroll-margin-top: 30px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+}
+.number {
+  min-width: 24px;
+  color: #788995;
+  font-size: 14px;
+  font-weight: 650;
+}
+.icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 17px;
+  background: #e0f5ff;
+  color: var(--link);
+  transition: background 200ms;
+}
+.serviceHeading {
+  min-width: 0;
+}
+.serviceHeading h3 {
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.8;
+  letter-spacing: -0.55px;
+}
+.serviceHeading > p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.description {
+  min-width: 0;
+}
+.description > p {
+  color: #415563;
+  font-size: 16px;
+  line-height: 2.15;
+}
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 17px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.features li {
+  position: relative;
+  padding-inline-start: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.features li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  content: "";
+}
+.serviceLink {
+  padding: 9px 16px;
+  white-space: nowrap;
+}
+.serviceRow:has(a:hover) .icon,
+.serviceRow:has(a:focus-visible) .icon {
+  background: #cceeff;
+}
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  margin-top: 48px;
+  padding: 34px 38px;
+  border-radius: 22px;
+  background: var(--pale);
+}
+.closing h2 {
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.8;
+  letter-spacing: -0.6px;
+}
+.closing p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+.primaryLink {
+  flex-shrink: 0;
+  min-height: 50px;
+  padding: 11px 22px;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--ink);
+  font-size: 14px;
+}
+.primaryLink:hover {
+  border-color: #6bcaf5;
+  background: #6bcaf5;
+}
+@media (max-width: 1100px) {
+  .hero { padding-block: 50px 54px; }
+  .heroInner { gap: 45px; }
+  .hero h1 { font-size: 37px; }
+  .heroCopy > p { font-size: 15px; }
+  .serviceRow { gap: 24px; }
+  .identity { gap: 12px; }
+  .icon { width: 54px; height: 54px; border-radius: 15px; }
+  .serviceHeading h3 { font-size: 21px; }
+  .description > p { font-size: 14px; }
+}
+@media (max-width: 960px) {
+  .heroInner { grid-template-columns: 1fr 0.9fr; gap: 36px; }
+  .hero h1 { font-size: 32px; }
+  .serviceRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "identity description" "identity action";
+    gap: 16px 30px;
+    padding-block: 30px;
+  }
+  .identity { grid-area: identity; }
+  .description { grid-area: description; }
+  .serviceLink { grid-area: action; justify-self: end; }
+  .closing { padding: 28px; }
+  .closing h2 { font-size: 22px; }
+}
+@media (max-width: 700px) {
+  .hero { padding-block: 36px 39px; }
+  .heroInner { grid-template-columns: 1fr; gap: 19px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 35px); letter-spacing: -0.9px; }
+  .heroCopy { max-width: 520px; }
+  .heroCopy > p { font-size: 14px; }
+  .contactLink { min-height: 45px; margin-top: 20px; margin-inline-start: 0; padding: 10px 16px; font-size: 13px; }
+  .collection { padding-block: 34px 38px; }
+  .collectionHeading { align-items: flex-start; gap: 12px; padding-bottom: 23px; }
+  .collectionHeading h2 { font-size: 22px; }
+  .collectionHeading > p { padding-top: 5px; font-size: 11px; }
+  .serviceRow {
+    grid-template-columns: 1fr;
+    grid-template-areas: "identity" "description" "action";
+    gap: 19px;
+    min-height: 0;
+    padding-block: 28px;
+  }
+  .identity { gap: 13px; }
+  .number { min-width: 20px; font-size: 12px; }
+  .icon { width: 50px; height: 50px; border-radius: 14px; }
+  .icon > svg { width: 25px; height: 25px; }
+  .serviceHeading h3 { font-size: 20px; }
+  .serviceHeading > p { margin-top: 2px; font-size: 11px; }
+  .description > p { font-size: 15px; }
+  .features { gap: 7px 16px; margin-top: 13px; }
+  .features li { font-size: 12px; }
+  .serviceLink { min-height: 44px; padding-inline: 16px; font-size: 12px; }
+  .closing { flex-direction: column; align-items: flex-start; gap: 23px; margin-top: 32px; padding: 25px 22px; border-radius: 18px; }
+  .closing h2 { font-size: 23px; }
+  .closing p { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .hero h1 { font-size: 27px; }
+  .collectionHeading { flex-direction: column; gap: 5px; }
+  .collectionHeading > p { padding-top: 0; }
+  .identity { gap: 10px; }
+  .number { min-width: 16px; }
+  .icon { width: 44px; height: 44px; }
+  .serviceHeading h3 { font-size: 18px; }
+  .serviceHeading > p { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contactLink, .serviceLink, .primaryLink, .icon { transition: none; }
+}

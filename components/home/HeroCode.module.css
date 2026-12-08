@@ -1,0 +1,374 @@
+.slot {
+  width: min(440px, 100%);
+  height: var(--hero-editor-height, 180px);
+  margin: 0 auto var(--hero-editor-gap, 22px);
+  pointer-events: none;
+  text-align: left;
+  user-select: none;
+}
+
+.editor {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #d0e0e9;
+  border-radius: 12px;
+  background: #ffffffed;
+  color: #344756;
+  box-shadow: 0 15px 40px #17688f14;
+  opacity: 0;
+  transform: translateY(9px);
+  animation: editor-cycle var(--hero-cycle, 16s) var(--hero-ease, ease-in-out)
+    infinite;
+  animation-play-state: var(--hero-animation-state, running);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 29px;
+  padding-inline: 12px;
+  border-bottom: 1px solid #e0e9ee;
+  background: #f2f7fa;
+  color: #7a8a95;
+  font:
+    10px Arial,
+    sans-serif;
+  letter-spacing: 0.1px;
+}
+
+.windowDots {
+  display: flex;
+  gap: 4px;
+}
+
+.windowDots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c4d2da;
+}
+
+.windowDots i:first-child {
+  background: #e6aaa8;
+}
+
+.windowDots i:nth-child(2) {
+  background: #e4d59b;
+}
+
+.windowDots i:nth-child(3) {
+  background: #a4d5ba;
+}
+
+.titleMark {
+  color: #65a6bf;
+  font-weight: 700;
+}
+
+.workspace {
+  display: flex;
+  height: 129px;
+}
+
+.activitybar {
+  display: flex;
+  flex: 0 0 34px;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  padding-top: 12px;
+  border-right: 1px solid #e5edf1;
+  background: #f5f9fb;
+  color: #9cabb5;
+}
+
+.activitybar > svg:first-child {
+  color: #2a86ae;
+}
+
+.document {
+  flex: 1;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  height: 30px;
+  border-bottom: 1px solid #e6edf2;
+  background: #f8fbfc;
+}
+
+.activeTab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 12px;
+  border-top: 2px solid #81d4fa;
+  border-right: 1px solid #e6edf2;
+  background: #fff;
+  color: #657b88;
+  font:
+    11px Arial,
+    sans-serif;
+}
+
+.activeTab > svg {
+  color: #368fbc;
+}
+
+.modified {
+  width: 4px;
+  height: 4px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #9cacb6;
+}
+
+.code {
+  padding-block: 14px;
+  font:
+    12px/24px Consolas,
+    "SFMono-Regular",
+    "Liberation Mono",
+    monospace;
+}
+
+.codeLine {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  white-space: pre;
+}
+
+.lineNumber {
+  flex: 0 0 31px;
+  padding-right: 11px;
+  color: #b0bdc6;
+  text-align: right;
+  font-size: 10px;
+}
+
+.typed {
+  box-sizing: content-box;
+  display: block;
+  flex-shrink: 0;
+  width: 0;
+  max-width: calc(100% - 31px);
+  height: 19px;
+  overflow: hidden;
+  border-right: 1px solid transparent;
+  font: inherit;
+  line-height: 19px;
+  white-space: pre;
+}
+
+.first {
+  animation: type-first var(--hero-cycle, 16s) steps(33, end) infinite;
+  animation-play-state: var(--hero-animation-state, running);
+}
+
+.second {
+  animation: type-second var(--hero-cycle, 16s) steps(28, end) infinite;
+  animation-play-state: var(--hero-animation-state, running);
+}
+
+.third {
+  animation: type-third var(--hero-cycle, 16s) steps(3, end) infinite;
+  animation-play-state: var(--hero-animation-state, running);
+}
+
+.keyword {
+  color: #8251ab;
+}
+
+.object {
+  color: #176f98;
+}
+
+.method {
+  color: #98711c;
+}
+
+.property {
+  color: #28789b;
+}
+
+.string {
+  color: #57864c;
+}
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding-inline: 11px;
+  background: #d7effb;
+  color: #4a8299;
+  font:
+    9px Arial,
+    sans-serif;
+}
+
+.statusbar > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@keyframes editor-cycle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  13%,
+  65% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80%,
+  96% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes type-first {
+  0%,
+  18% {
+    width: 0;
+    border-right-color: transparent;
+  }
+  19% {
+    border-right-color: #3a9bc0;
+  }
+  34%,
+  80% {
+    width: 33ch;
+    border-right-color: transparent;
+  }
+  81%,
+  100% {
+    width: 0;
+    border-right-color: transparent;
+  }
+}
+
+@keyframes type-second {
+  0%,
+  34% {
+    width: 0;
+    border-right-color: transparent;
+  }
+  35% {
+    border-right-color: #3a9bc0;
+  }
+  47%,
+  80% {
+    width: 28ch;
+    border-right-color: transparent;
+  }
+  81%,
+  100% {
+    width: 0;
+    border-right-color: transparent;
+  }
+}
+
+@keyframes type-third {
+  0%,
+  47% {
+    width: 0;
+    border-right-color: transparent;
+  }
+  48% {
+    border-right-color: #3a9bc0;
+  }
+  50%,
+  80% {
+    width: 3ch;
+    border-right-color: transparent;
+  }
+  81%,
+  100% {
+    width: 0;
+    border-right-color: transparent;
+  }
+}
+
+@media (max-width: 600px) {
+  .slot {
+    width: min(348px, 100%);
+    height: var(--hero-editor-height, 150px);
+    margin-bottom: var(--hero-editor-gap, 16px);
+  }
+  .titlebar {
+    height: 25px;
+    padding-inline: 9px;
+    font-size: 9px;
+  }
+  .workspace {
+    height: 105px;
+  }
+  .activitybar {
+    flex-basis: 28px;
+    gap: 14px;
+    padding-top: 10px;
+  }
+  .activitybar > svg {
+    width: 14px;
+    height: 14px;
+  }
+  .tabs {
+    height: 26px;
+  }
+  .activeTab {
+    font-size: 10px;
+    padding-inline: 9px;
+  }
+  .code {
+    padding-block: 8px;
+    font-size: 10.5px;
+  }
+  .codeLine {
+    height: 21px;
+  }
+  .lineNumber {
+    flex-basis: 25px;
+    padding-right: 8px;
+    font-size: 9px;
+  }
+  .typed {
+    max-width: calc(100% - 25px);
+    height: 18px;
+    line-height: 18px;
+  }
+  .statusbar {
+    height: 18px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .typed {
+    animation: none;
+    border-right-color: transparent;
+  }
+  .first {
+    width: 33ch;
+  }
+  .second {
+    width: 28ch;
+  }
+  .third {
+    width: 3ch;
+  }
+}

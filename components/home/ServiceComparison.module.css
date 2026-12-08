@@ -1,0 +1,280 @@
+.section {
+  padding-block: 84px 76px;
+  scroll-margin-top: 24px;
+}
+
+.section:focus {
+  outline: none;
+}
+
+.heading {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.heading h2 {
+  margin: 0;
+  color: var(--ink, #142536);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.65;
+  letter-spacing: -0.8px;
+}
+
+.heading p {
+  margin: 12px 0 0;
+  color: #64707b;
+  font-size: 17px;
+  line-height: 1.95;
+}
+
+.workspaceLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 9px 16px;
+  border: 1px solid var(--link, #17688f);
+  border-radius: 10px;
+  color: var(--link, #17688f);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.8;
+  transition: background 160ms ease;
+}
+
+.workspaceLink:hover {
+  background: var(--pale, #eaf7fe);
+}
+
+.tableFrame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line, #dadada);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.scrollRegion {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.scrollRegion:focus-visible {
+  outline: 2px solid var(--link, #17688f);
+  outline-offset: -3px;
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--ink, #142536);
+  text-align: center;
+}
+
+.labelColumn {
+  width: 18%;
+}
+
+.table th,
+.table td {
+  border-inline-end: 1px solid #e1e6e9;
+}
+
+.table tr > :last-child {
+  border-inline-end: 0;
+}
+
+.labelHeading,
+.rowLabel,
+.labelFooter {
+  background: #f3f7fa;
+}
+
+.serviceHeading {
+  padding: 21px 20px 24px;
+  vertical-align: middle;
+}
+
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 63px;
+  height: 63px;
+  margin-bottom: 15px;
+  border-radius: 16px;
+  background: var(--pale, #eaf7fe);
+  color: var(--link, #17688f);
+}
+
+.select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 10px;
+  border: 1px solid #cbd2d7;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink, #142536);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.75;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--link, #17688f);
+  outline-offset: 3px;
+}
+
+.table tbody th,
+.table tbody td {
+  padding: 17px 18px;
+  border-block-start: 1px solid #e3e8ec;
+  font-size: 15px;
+  line-height: 1.95;
+  vertical-align: middle;
+}
+
+.rowLabel {
+  font-weight: 750;
+  text-align: start;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #f2faff;
+}
+
+.table tbody tr:nth-child(even) .rowLabel {
+  background: #eaf5fb;
+}
+
+.table tfoot td {
+  padding: 22px 18px;
+  border-block-start: 1px solid #e3e8ec;
+}
+
+.serviceLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 210px;
+  min-height: 45px;
+  padding: 9px 18px;
+  border: 1px solid var(--link, #17688f);
+  border-radius: 11px;
+  color: var(--link, #17688f);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.7;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.serviceLink:hover {
+  background: var(--pale, #eaf7fe);
+}
+
+.emptyColumn {
+  background: #fbfcfd;
+  color: #7d8992;
+}
+
+.emptyPrompt {
+  color: #64707b;
+  font-size: 13px;
+}
+
+.note {
+  margin: 21px 0 0;
+  color: #64707b;
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+.scrollHint {
+  display: none;
+  margin: 0 0 12px;
+  color: #64707b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 62px 56px;
+  }
+
+  .heading {
+    margin-bottom: 25px;
+  }
+
+  .heading h2 {
+    font-size: 29px;
+  }
+
+  .heading p {
+    font-size: 15px;
+  }
+
+  .scrollHint {
+    display: block;
+  }
+
+  .labelHeading,
+  .rowLabel,
+  .labelFooter {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 500px) {
+  .heading h2 {
+    font-size: 26px;
+    line-height: 1.75;
+  }
+
+  .heading p {
+    margin-top: 9px;
+    font-size: 14px;
+  }
+
+  .tableFrame {
+    border-radius: 16px;
+  }
+
+  .note {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspaceLink,
+  .serviceLink {
+    transition: none;
+  }
+}
