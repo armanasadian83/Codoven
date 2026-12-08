@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, LoaderCircle, Save } from "lucide-react";
 import { apiFetch, errorMessage } from "@/lib/admin/api";
-import type { AdminRecord, AdminsResponse, RequestDetail, RequestStatus } from "@/lib/admin/types";
+import type { AssigneeRecord, AssigneesResponse, RequestDetail, RequestStatus } from "@/lib/admin/types";
 import { requestStatuses } from "@/lib/admin/types";
 import { useResource } from "./useResource";
 import { ErrorState, formatDateTime, formatNumber, LoadingState, Modal, StatusBadge, statusLabel } from "./ui";
@@ -11,7 +11,7 @@ import styles from "./Admin.module.css";
 
 export default function RequestDialog({ requestId, onClose, onSaved }: { requestId: string; onClose: () => void; onSaved: () => void }) {
   const request = useResource<RequestDetail>(`requests/${encodeURIComponent(requestId)}`);
-  const admins = useResource<AdminsResponse>("admins");
+  const admins = useResource<AssigneesResponse>("auth/assignees");
   const [busy, setBusy] = useState(false);
 
   return <Modal title="جزئیات درخواست" subtitle="اطلاعات تماس و روند پیگیری درخواست" onClose={onClose} busy={busy}>
@@ -20,7 +20,7 @@ export default function RequestDialog({ requestId, onClose, onSaved }: { request
 }
 
 function RequestEditor({ request, admins, adminsLoading, adminsError, retryAdmins, onBusyChange, onClose, onSaved }: {
-  request: RequestDetail; admins: AdminRecord[]; adminsLoading: boolean; adminsError: string; retryAdmins: () => void; onBusyChange: (value: boolean) => void; onClose: () => void; onSaved: () => void;
+  request: RequestDetail; admins: AssigneeRecord[]; adminsLoading: boolean; adminsError: string; retryAdmins: () => void; onBusyChange: (value: boolean) => void; onClose: () => void; onSaved: () => void;
 }) {
   const [status, setStatus] = useState<RequestStatus>(request.status);
   const [assignedAdminId, setAssignedAdminId] = useState(request.assignedAdminId ?? "");

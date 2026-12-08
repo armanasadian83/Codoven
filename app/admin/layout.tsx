@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AdminShell from "@/components/admin/AdminShell";
+import AdminAuth from "@/components/admin/AdminAuth";
 
 export const metadata: Metadata = {
   title: { default: "پنل مدیریت | کدوون", template: "%s | پنل کدوون" },
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <AdminShell>{children}</AdminShell>;
+  return <AdminAuth>{children}</AdminAuth>;
 }

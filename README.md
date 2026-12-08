@@ -11,6 +11,7 @@ git clone https://github.com/armanasadian83/Codoven.git
 cd Codoven
 npm ci
 npm run backend:install
+npm run admin:provision
 npm run backend:dev
 ```
 
@@ -22,10 +23,13 @@ npm run dev -- --hostname 127.0.0.1 --port 3000
 
 Open http://localhost:3000 for the website and http://localhost:3000/admin for the admin panel. NestJS listens on `127.0.0.1:4000`; Next.js forwards `/api/backend/*` to it. Copy `.env.example` to `.env.local` only if you need to change the backend URL.
 
+`admin:provision` prompts locally for the first manager account and a hidden password. There are no default credentials or public signup endpoint. Stop the API before provisioning against local PGlite storage; the CLI uses the same database. Existing admin records need a password provisioned before they can sign in.
+
 ```powershell
 npm run typecheck
 npm run build
 npm run backend:test
+npm run test:proxy
 npm run backend:build
 npm run backend:start
 # In another terminal:
@@ -34,11 +38,19 @@ npm run start -- --hostname 127.0.0.1 --port 3000
 
 ## Admin and backend
 
-The Persian admin panel has its own responsive layout and routes: `/admin` (dashboard), `/admin/requests` (enquiries), and `/admin/admins` (admin records). Dashboard counts and service breakdowns come from the database. Requests support search, status/service filtering, pagination, status changes, assignments, internal notes, and status history. Admin records support adding, editing and activating/deactivating people. The role field is descriptive. Authentication, passwords and permission enforcement are intentionally not implemented; use this unauthenticated version locally.
+The Persian admin panel has its own responsive layout and routes: `/admin/login`, `/admin` (dashboard), `/admin/requests` (enquiries), and `/admin/admins` (admin accounts). Dashboard counts and service breakdowns come from the database. Requests support search, status/service filtering, pagination, status changes, assignments, internal notes, and status history. Signed-in admins can manage enquiries; only managers can view or change admin accounts. Both the API and interface enforce these roles. The account menu supports logout and password changes.
+
+Authentication uses random opaque session tokens in host-only HttpOnly, SameSite=Strict cookies. The database stores token hashes and scrypt password hashes, with absolute and idle session expiration. State-changing management requests require a session-bound CSRF token and an allowed Origin. Password, role and activity changes revoke the affected account's sessions. Password changes require the current password; manager operations cannot disable or demote the last usable manager. No credentials or session tokens are stored in browser localStorage.
+
+All NestJS endpoints require a session unless explicitly public. The public service catalog, minimal readiness endpoint, login and contact submission have rate limits; unsafe endpoints also require JSON and an allowed Origin. Contact submission remains available without signing in. The Next.js proxy allowlists routes/methods, limits bodies while streaming, forwards only its own session cookie and CSRF header, and marks responses private/no-store. Repository queries use fixed SQL with bound parameters, including filters and partial updates.
 
 The contact wizard submits real requests through the same-origin Next.js proxy. Submission errors retain entered values and allow retry. An idempotency key prevents duplicate requests when a successful submission is retried.
 
 The independent `backend/` package uses NestJS modules, DTO validation, controllers, services and repositories. Repositories use parameterized SQL through a shared database adapter; transactions keep requests, service selections and history consistent. Numbered SQL migrations define normalized tables, foreign keys, checks and indexes. Only the seven service definitions are seeded; requests and admins start empty.
+
+For deployment, run both services in production mode over HTTPS, configure the exact frontend origins in `backend/.env`, and keep the API on a private interface. Production session cookies require HTTPS. Rate limits are bounded, process-local counters; the default proxy setup uses its network peer for IP limits rather than trusting caller-supplied forwarding headers. Multiple API instances need a shared rate-limit store and an explicitly configured trusted reverse proxy. See `backend/README.md` for limits and session configuration.
+
+`npm test` builds the frontend, runs the isolated NestJS authentication/database/SQL security tests, and tests the actual production Next.js proxy against a controlled upstream. Backend tests never use the development database. The proxy test requires a prior frontend build when run separately.
 
 By default, the backend persists an embedded PostgreSQL database locally. Set `DATABASE_URL` in `backend/.env` to use a PostgreSQL server instead; see `backend/.env.example` and `backend/README.md` for database configuration. Startup applies pending migrations automatically. `npm run db:migrate` applies migrations explicitly. Local data and environment files are ignored by Git.
 

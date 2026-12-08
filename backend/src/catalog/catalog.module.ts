@@ -1,5 +1,6 @@
 import { Controller, Get, Injectable, Module } from "@nestjs/common";
 import { DatabaseService } from "../database/database.service";
+import { Public } from "../auth/auth.decorators";
 
 @Injectable()
 class CatalogRepository {
@@ -24,6 +25,7 @@ class CatalogService {
 class CatalogController {
   constructor(private readonly service: CatalogService) {}
 
+  @Public()
   @Get()
   list() { return this.service.list(); }
 }

@@ -9,8 +9,10 @@ import { useResource } from "./useResource";
 import AdminDialog from "./AdminDialog";
 import { EmptyState, ErrorState, formatNumber, LoadingState, PageHeader } from "./ui";
 import styles from "./Admin.module.css";
+import { useAdminAuth } from "@/lib/admin/auth-context";
 
 export default function Admins() {
+  const { admin: signedInAdmin } = useAdminAuth();
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("");
@@ -75,7 +77,7 @@ export default function Admins() {
               <td><span className={`${styles.status} ${admin.isActive ? styles.active : styles.inactive}`}>{admin.isActive ? "فعال" : "غیرفعال"}</span></td>
               <td><div className={styles.actionRow}>
                 <button className={styles.textButton} type="button" onClick={() => openEditor(admin)} disabled={pendingId !== null} aria-label={`ویرایش ${admin.name}`}><Pencil size={14} aria-hidden="true" />ویرایش</button>
-                <button className={styles.textButton} type="button" onClick={() => toggleActive(admin)} disabled={pendingId !== null} aria-label={`${admin.isActive ? "غیرفعال" : "فعال"} کردن ${admin.name}`}>{pendingId === admin.id ? <LoaderCircle size={14} className={styles.spin} aria-hidden="true" /> : null}{admin.isActive ? "غیرفعال کردن" : "فعال کردن"}</button>
+                <button className={styles.textButton} type="button" onClick={() => toggleActive(admin)} disabled={pendingId !== null || admin.id === signedInAdmin?.id} title={admin.id === signedInAdmin?.id ? "حساب فعال خود را نمی‌توانید غیرفعال کنید." : undefined} aria-label={`${admin.isActive ? "غیرفعال" : "فعال"} کردن ${admin.name}`}>{pendingId === admin.id ? <LoaderCircle size={14} className={styles.spin} aria-hidden="true" /> : null}{admin.isActive ? "غیرفعال کردن" : "فعال کردن"}</button>
               </div></td>
             </tr>)}</tbody>
           </table>

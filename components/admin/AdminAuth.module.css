@@ -1,0 +1,17 @@
+.statePage { display: flex; flex: 1; min-height: 100svh; align-items: center; justify-content: center; flex-direction: column; gap: 23px; padding: 32px 22px; background: #f3f8fc; text-align: center; }
+.statePage > svg { color: #17688f; }
+.statePage h1 { font-size: 23px; }
+.statePage p { max-width: 430px; color: #637b8e; font-size: 14px; line-height: 1.9; }
+.checking { display: flex; align-items: center; gap: 11px; }
+.primary { display: inline-flex; min-height: 45px; align-items: center; justify-content: center; gap: 10px; padding: 11px 22px; border: 1px solid #81d4fa; border-radius: 10px; background: #81d4fa; color: #123e57; font-size: 14px; font-weight: 650; cursor: pointer; }
+.primary:hover { background: #6ccbf6; }
+.primary:disabled { opacity: .6; cursor: wait; }
+.homeLink { display: inline-flex; align-items: center; gap: 7px; color: #17688f; font-size: 12px; }
+.homeLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+.forbidden { display: flex; min-height: 65svh; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
+.forbidden > svg { color: #17688f; }
+.forbidden h1 { font-size: clamp(24px, 3vw, 31px); }
+.forbidden p { color: #647d8e; font-size: 14px; line-height: 1.9; }
+.spinner { animation: auth-spin 1s linear infinite; }
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+@media(prefers-reduced-motion: reduce) { .spinner { animation: none; } }

@@ -1,0 +1,50 @@
+.page { display: flex; flex: 1; min-height: 100svh; flex-direction: column; padding: 32px clamp(22px, 5vw, 88px) 22px; background: #f7fafc; }
+.page:focus { outline: none; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.topbar :global(.wordmark) { font-size: 30px; }
+.topbar :global(.wordmark-icon) { width: 43px; }
+.siteLink { display: inline-flex; align-items: center; gap: 8px; color: #4c7085; font-size: 12px; }
+.siteLink:hover { color: #17688f; text-decoration: underline; text-underline-offset: 4px; }
+.layout { display: grid; width: min(1050px, 100%); grid-template-columns: minmax(0, 1fr) minmax(340px, .95fr); align-items: center; gap: clamp(45px, 7vw, 120px); flex: 1; margin: 40px auto; }
+.intro { position: relative; padding: 20px 0; }
+.eyebrow { color: #2d7b9f; font-size: 12px; font-weight: 600; }
+.intro h1 { margin-top: 20px; font-size: clamp(32px, 3.2vw, 44px); font-weight: 800; line-height: 1.8; letter-spacing: -.9px; }
+.intro h1 span { color: #21779f; }
+.intro > p { max-width: 410px; margin-top: 17px; color: #647d8e; font-size: 14px; line-height: 2.2; }
+.illustration { position: relative; width: 215px; height: 185px; margin-top: 24px; }
+.orbit { position: absolute; inset: 20px 10px 0; width: 170px; height: 170px; border: 1px solid #d5e9f4; border-radius: 50%; }
+.orbit::before { content: ""; position: absolute; inset: 20px; border: 1px dashed #c9e6f4; border-radius: 50%; }
+.lock { position: absolute; top: 50px; right: 51px; display: flex; align-items: center; justify-content: center; width: 92px; height: 99px; border: 1px solid #a9dff6; border-radius: 27px; background: #e0f3fd; color: #217ea8; transform: rotate(-6deg); box-shadow: 0 15px 40px #4ba9d315; }
+.dot { position: absolute; top: 32px; right: 26px; width: 11px; height: 11px; border: 2px solid #f7fafc; border-radius: 50%; background: #81d4fa; }
+.smallLock { position: absolute; bottom: 17px; left: 18px; display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid #d9eaf4; border-radius: 13px; background: #fff; color: #5986a0; transform: rotate(9deg); }
+.introFoot { display: flex; align-items: center; gap: 9px; margin-top: 17px; color: #758b99; font-size: 11px; }
+.panel { padding: clamp(28px, 3vw, 44px); border: 1px solid #dfe8ef; border-radius: 22px; background: #fff; box-shadow: 0 20px 60px #214e6f06; }
+.panelIcon { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; margin-bottom: 22px; border: 1px solid #d7ecf8; border-radius: 14px; background: #eef9fe; color: #21779f; }
+.panel h2 { font-size: 29px; font-weight: 800; letter-spacing: -.7px; }
+.description { margin-top: 10px; color: #7a8c99; font-size: 12px; line-height: 1.9; }
+.form { display: grid; gap: 23px; margin-top: 31px; }
+.field { display: grid; gap: 9px; }
+.field label { color: #435f73; font-size: 12px; font-weight: 550; }
+.inputWrap { position: relative; }
+.inputWrap > svg { position: absolute; right: 14px; top: 16px; color: #7e9aaa; }
+.inputWrap input { width: 100%; min-width: 0; height: 52px; padding: 12px 43px 12px 14px; border: 1px solid #d6e2eb; border-radius: 10px; outline: none; background: #fff; color: #1d394d; font-size: 15px; transition: border-color .15s, box-shadow .15s; }
+.inputWrap input::placeholder { color: #a0aeb8; font-size: 13px; }
+.inputWrap input:focus { border-color: #7cc5e8; box-shadow: 0 0 0 3px #edf8fe; }
+.inputWrap input:disabled { opacity: .6; background: #f8fafc; }
+.passwordWrap input { padding-left: 47px; }
+.visibility { position: absolute; left: 8px; top: 8px; display: flex; width: 36px; height: 36px; align-items: center; justify-content: center; padding: 6px; border: 0; border-radius: 7px; background: transparent; color: #668393; cursor: pointer; }
+.visibility:hover { background: #edf7fd; }
+.submit { display: flex; min-height: 51px; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 3px; padding: 12px 15px; border: 1px solid #81d4fa; border-radius: 10px; background: #81d4fa; color: #143f58; font-size: 14px; font-weight: 700; cursor: pointer; }
+.submit:hover { background: #6dcbf5; }
+.submit:disabled, .visibility:disabled { opacity: .6; cursor: wait; }
+.help { margin-top: 26px; padding-top: 22px; border-top: 1px solid #e8eef3; color: #8a9ba7; font-size: 10px; line-height: 2; }
+.error, .success { padding: 12px 14px; border: 1px solid #eed9d4; border-radius: 9px; background: #fff7f5; color: #965447; font-size: 12px; line-height: 1.9; }
+.success { margin-top: 22px; border-color: #cde5d9; background: #f1faf5; color: #35775b; }
+.notice { margin-top: 22px; padding: 12px 14px; border: 1px solid #d5e8f4; border-radius: 9px; background: #f1f8fd; color: #416c86; font-size: 12px; line-height: 1.9; }
+.footer { text-align: center; color: #91a1ac; font-family: var(--font-sans); font-size: 10px; }
+.spinner { animation: login-spin 1s linear infinite; }
+@keyframes login-spin { to { transform: rotate(360deg); } }
+@media(max-width: 850px) { .layout { grid-template-columns: minmax(0, 1fr) minmax(330px, 1fr); gap: 35px; } .intro h1 { font-size: 32px; } .intro > p { font-size: 12px; } .illustration { transform: scale(.85); transform-origin: right center; height: 160px; } }
+@media(max-width: 700px) { .page { padding: 23px 20px 20px; } .topbar :global(.wordmark) { font-size: 24px; } .topbar :global(.wordmark-icon) { width: 33px; } .siteLink { font-size: 10px; gap: 5px; } .siteLink svg { width: 15px; } .layout { width: min(440px, 100%); grid-template-columns: 1fr; gap: 0; margin: 42px auto 35px; } .intro { padding: 0 4px 26px; } .intro h1 { margin-top: 13px; font-size: 29px; line-height: 1.8; } .intro h1 br { display: none; } .intro > p, .illustration, .introFoot { display: none; } .eyebrow { font-size: 11px; } .panel { padding: 28px 24px; border-radius: 18px; } .panel h2 { font-size: 26px; } .inputWrap input { font-size: 16px; } .panelIcon { width: 43px; height: 43px; margin-bottom: 18px; } .form { gap: 22px; margin-top: 27px; } }
+@media(max-width: 360px) { .page { padding-inline: 16px; } .panel { padding-inline: 20px; } .intro h1 { font-size: 26px; } .siteLink { max-width: 90px; } }
+@media(prefers-reduced-motion: reduce) { .spinner { animation: none; } .inputWrap input { transition: none; } }

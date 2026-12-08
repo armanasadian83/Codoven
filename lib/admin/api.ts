@@ -5,14 +5,33 @@ export class ApiError extends Error {
   }
 }
 
+let csrfToken: string | null = null;
+const expiredListeners = new Set<() => void>();
+
+// The session cookie stays HttpOnly. Its CSRF companion is held only in memory.
+export function setCsrfToken(value: string | null) {
+  csrfToken = value;
+}
+
+export function onSessionExpired(listener: () => void) {
+  expiredListeners.add(listener);
+  return () => { expiredListeners.delete(listener); };
+}
+
 export async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const apiPath = path.replace(/^\/+/, "");
   const headers = new Headers(options.headers);
-  if (options.body) headers.set("Content-Type", "application/json");
+  const method = (options.method ?? "GET").toUpperCase();
+  headers.set("Accept", "application/json");
+  if (options.body || !["GET", "HEAD", "OPTIONS"].includes(method)) headers.set("Content-Type", "application/json");
+  if (!["GET", "HEAD", "OPTIONS"].includes(method) && csrfToken) headers.set("X-CSRF-Token", csrfToken);
   let response: Response;
   try {
-    response = await fetch(`/api/backend/${path.replace(/^\/+/, "")}`, {
+    response = await fetch(`/api/backend/${apiPath}`, {
       ...options,
       headers,
+      credentials: "same-origin",
+      redirect: "error",
       cache: "no-store",
     });
   } catch (error) {
@@ -21,6 +40,10 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   }
   const payload = await response.json().catch(() => null);
   if (!response.ok) {
+    if (response.status === 401 && !["auth/login", "auth/me", "auth/logout"].includes(apiPath.split("?")[0])) {
+      setCsrfToken(null);
+      expiredListeners.forEach((listener) => listener());
+    }
     const message = payload?.message;
     throw new ApiError(
       Array.isArray(message) ? message.join(" · ") : typeof message === "string" ? message : "انجام عملیات ممکن نشد. دوباره تلاش کنید.",

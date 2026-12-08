@@ -27,6 +27,11 @@ export class CreateAdminDto {
 
   @IsIn(ADMIN_ROLES, { message: "نقش انتخاب‌شده معتبر نیست." })
   role!: AdminRole;
+
+  @ValidateIf((_object, value) => value !== undefined)
+  @IsString()
+  @Length(12, 128, { message: "رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد." })
+  password?: string;
 }
 
 export class UpdateAdminDto {
@@ -56,6 +61,11 @@ export class UpdateAdminDto {
   @ValidateIf((_object, value) => value !== undefined)
   @IsBoolean()
   isActive?: boolean;
+
+  @ValidateIf((_object, value) => value !== undefined)
+  @IsString()
+  @Length(12, 128, { message: "رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد." })
+  password?: string;
 }
 
 export class ListAdminsDto {

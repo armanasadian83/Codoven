@@ -5,11 +5,14 @@ const { mkdtemp, rm } = require("node:fs/promises");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const { createApplication } = require("../dist/app.js");
+const { AuthService } = require("../dist/auth/auth.service.js");
 
 let app;
 let origin;
 let adminId;
 let requestId;
+let cookie;
+let csrf;
 const submissionKey = randomUUID();
 const initialRequest = {
   name: " شرکت نمونه ", phone: "۰۹۱۲-۳۴۵ ۶۷۸۹",
@@ -20,11 +23,20 @@ const initialRequest = {
 async function call(path, { method = "GET", body, expected = 200 } = {}) {
   const response = await fetch(`${origin}/api/v1${path}`, {
     method,
-    ...(body === undefined ? {} : { headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+    headers: { Origin: "http://localhost:3000", ...(cookie ? { Cookie: cookie, "X-CSRF-Token": csrf } : {}), ...(body === undefined ? {} : { "content-type": "application/json" }) },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const data = await response.json();
   assert.equal(response.status, expected, JSON.stringify(data));
   return data;
+}
+
+async function authenticate(target) {
+  await target.get(AuthService).provisionManager("bootstrap@example.test", "مدیر اصلی", "Secure-test-passphrase-2026");
+  const response = await fetch(`${origin}/api/v1/auth/login`, { method: "POST", headers: { Origin: "http://localhost:3000", "Content-Type": "application/json" }, body: JSON.stringify({ email: "bootstrap@example.test", password: "Secure-test-passphrase-2026" }) });
+  assert.equal(response.status, 200);
+  cookie = response.headers.get("set-cookie").split(";")[0];
+  csrf = (await response.json()).csrfToken;
 }
 
 before(async () => {
@@ -34,17 +46,18 @@ before(async () => {
   app = await createApplication({ quiet: true });
   await app.listen(0, "127.0.0.1");
   origin = await app.getUrl();
+  await authenticate(app);
 });
 
 after(async () => { await app?.close(); });
 
 test("starts with real database health, canonical services, and empty management records", async () => {
-  assert.deepEqual(await call("/health"), { status: "ok", database: "pglite" });
+  assert.deepEqual(await call("/health"), { status: "ok" });
   const services = await call("/services");
   assert.deepEqual(services.items.map((service) => service.id), ["website", "telegram", "ai", "mobile", "wordpress", "cms", "crm"]);
   const dashboard = await call("/dashboard");
   assert.equal(dashboard.totalRequests, 0);
-  assert.equal(dashboard.totalAdmins, 0);
+  assert.equal(dashboard.totalAdmins, 1);
   assert.equal(dashboard.serviceBreakdown.length, 7);
   assert.ok(dashboard.serviceBreakdown.every((item) => item.count === 0));
   assert.deepEqual(dashboard.recentRequests, []);
@@ -137,7 +150,7 @@ test("creates and edits admin management records with normalized unique emails",
   assert.ok(!("password" in admin));
   await call("/admins", { method: "POST", expected: 409, body: { name: "مدیر دیگر", email: "Manager@Example.Com", role: "admin" } });
   await call("/admins", { method: "POST", expected: 400, body: { name: "مدیر دیگر", email: "other@example.com", role: "owner" } });
-  await call("/admins", { method: "POST", expected: 400, body: { name: "مدیر دیگر", email: "other@example.com", role: "admin", password: "invalid-extra" } });
+  await call("/admins", { method: "POST", expected: 400, body: { name: "مدیر دیگر", email: "other@example.com", role: "admin", password: "short" } });
   assert.equal((await call("/admins?q=manager&isActive=true")).total, 1);
   await call("/admins?isActive=invalid", { expected: 400 });
   const updated = await call(`/admins/${adminId}`, { method: "PATCH", body: { name: "مدیر فروش", role: "admin", phone: "" } });
@@ -168,8 +181,8 @@ test("updates status, notes and active assignments transactionally with history"
   const dashboard = await call("/dashboard");
   assert.equal(dashboard.completedRequests, 1);
   assert.equal(dashboard.inProgressRequests, 0);
-  assert.equal(dashboard.totalAdmins, 1);
-  assert.equal(dashboard.activeAdmins, 0);
+  assert.equal(dashboard.totalAdmins, 2);
+  assert.equal(dashboard.activeAdmins, 1);
 });
 
 test("returns safe client errors for missing records, invalid IDs and empty patches", async () => {
@@ -188,11 +201,14 @@ test("persists real records across file-backed database restarts and reruns migr
   const directory = await mkdtemp(join(tmpdir(), "codoven-api-test-"));
   let diskApp;
   const previous = origin;
+  const previousCookie = cookie;
+  const previousCsrf = csrf;
   try {
     process.env.PGLITE_DATA_DIR = join(directory, "fresh", "nested", "pglite");
     diskApp = await createApplication({ quiet: true });
     await diskApp.listen(0, "127.0.0.1");
     origin = await diskApp.getUrl();
+    await authenticate(diskApp);
     const created = await call("/requests", { method: "POST", expected: 201, body: initialRequest });
     await diskApp.close();
     diskApp = undefined;
@@ -205,6 +221,8 @@ test("persists real records across file-backed database restarts and reruns migr
   } finally {
     await diskApp?.close();
     origin = previous;
+    cookie = previousCookie;
+    csrf = previousCsrf;
     process.env.PGLITE_DATA_DIR = "memory://";
     await rm(directory, { recursive: true, force: true });
   }

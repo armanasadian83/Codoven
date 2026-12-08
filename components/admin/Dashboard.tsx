@@ -6,8 +6,10 @@ import type { DashboardResponse } from "@/lib/admin/types";
 import { useResource } from "./useResource";
 import { EmptyState, ErrorState, formatDate, formatNumber, LoadingState, PageHeader, StatusBadge } from "./ui";
 import styles from "./Admin.module.css";
+import { useAdminAuth } from "@/lib/admin/auth-context";
 
 export default function Dashboard() {
+  const { admin } = useAdminAuth();
   const { data, loading, error, reload } = useResource<DashboardResponse>("dashboard");
   const metrics = data ? [
     { label: "کل درخواست‌ها", value: data.totalRequests, icon: Layers3 },
@@ -50,11 +52,11 @@ export default function Dashboard() {
           </div>)}</div> : <EmptyState title="خدمتی برای نمایش وجود ندارد." description="آمار درخواست‌ها برای خدمات ثبت‌شده نمایش داده می‌شود." />}
         </section>
       </div>
-      <section className={`${styles.surface} ${styles.adminBand}`}>
+      {admin?.role === "manager" ? <section className={`${styles.surface} ${styles.adminBand}`}>
         <span className={styles.adminBandIcon}><UsersRound size={27} strokeWidth={1.6} aria-hidden="true" /></span>
         <div><h2>ادمین‌ها</h2><p>{formatNumber(data.activeAdmins)} ادمین فعال از {formatNumber(data.totalAdmins)} ادمین ثبت‌شده</p></div>
         <Link href="/admin/admins" className={styles.button}>مدیریت ادمین‌ها <ArrowLeft size={16} aria-hidden="true" /></Link>
-      </section>
+      </section> : null}
     </> : null}
   </>;
 }

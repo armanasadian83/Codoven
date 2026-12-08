@@ -5,11 +5,9 @@ import { iso, normalizePhone } from "../common/transforms";
 import type { CreateRequestDto, ListRequestsDto, RequestStatus, UpdateRequestDto } from "./requests.dto";
 import type { RequestDetail, RequestHistory, RequestRow, RequestSummary } from "./requests.types";
 
-const requestSelect = `SELECT r.*, a.name AS assigned_admin_name,
-  COALESCE((SELECT jsonb_agg(jsonb_build_object('id',s.id,'title',s.title) ORDER BY s.id)
-    FROM request_services rs JOIN services s ON s.id=rs.service_id
-    WHERE rs.request_id=r.id),'[]'::jsonb) AS services
-  FROM requests r LEFT JOIN admins a ON a.id=r.assigned_admin_id`;
+function containsPattern(value: string | undefined) {
+  return value ? "%" + value.replace(/[\\%_]/g, "\\$&") + "%" : null;
+}
 
 function toSummary(row: RequestRow): RequestSummary {
   return {
@@ -27,28 +25,39 @@ export class RequestsRepository {
   constructor(private readonly db: DatabaseService) {}
 
   async list(query: ListRequestsDto) {
-    const params: unknown[] = [];
-    const conditions: string[] = [];
-    if (query.q) {
-      params.push(`%${query.q}%`, `%${normalizePhone(query.q)}%`);
-      conditions.push(`(r.name ILIKE $${params.length - 1} OR r.phone ILIKE $${params.length})`);
-    }
-    if (query.status) { params.push(query.status); conditions.push(`r.status=$${params.length}`); }
-    if (query.serviceId) {
-      params.push(query.serviceId);
-      conditions.push(`EXISTS (SELECT 1 FROM request_services f WHERE f.request_id=r.id AND f.service_id=$${params.length})`);
-    }
-    const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
-    const total = await this.db.query<{ total: number }>(`SELECT count(*)::int AS total FROM requests r ${where}`, params);
+    const params = [containsPattern(query.q), containsPattern(query.q ? normalizePhone(query.q) : undefined), query.status || null, query.serviceId || null];
+    const total = await this.db.query<{ total: number }>(
+      `SELECT count(*)::int AS total FROM requests r
+       WHERE ($1::text IS NULL OR r.name ILIKE $1 OR ($2::text IS NOT NULL AND r.phone ILIKE $2))
+         AND ($3::text IS NULL OR r.status = $3)
+         AND ($4::text IS NULL OR EXISTS (SELECT 1 FROM request_services f WHERE f.request_id = r.id AND f.service_id = $4))`,
+      params,
+    );
     const result = await this.db.query<RequestRow>(
-      `${requestSelect} ${where} ORDER BY r.created_at DESC,r.id DESC LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+      `SELECT r.*, a.name AS assigned_admin_name,
+         COALESCE((SELECT jsonb_agg(jsonb_build_object('id',s.id,'title',s.title) ORDER BY s.id)
+           FROM request_services rs JOIN services s ON s.id = rs.service_id
+           WHERE rs.request_id = r.id), '[]'::jsonb) AS services
+       FROM requests r LEFT JOIN admins a ON a.id = r.assigned_admin_id
+       WHERE ($1::text IS NULL OR r.name ILIKE $1 OR ($2::text IS NOT NULL AND r.phone ILIKE $2))
+         AND ($3::text IS NULL OR r.status = $3)
+         AND ($4::text IS NULL OR EXISTS (SELECT 1 FROM request_services f WHERE f.request_id = r.id AND f.service_id = $4))
+       ORDER BY r.created_at DESC, r.id DESC LIMIT $5 OFFSET $6`,
       [...params, query.pageSize, (query.page - 1) * query.pageSize],
     );
     return { items: result.rows.map(toSummary), total: total.rows[0].total, page: query.page, pageSize: query.pageSize };
   }
 
   async findById(id: string, executor: DatabaseExecutor = this.db): Promise<RequestDetail | null> {
-    const result = await executor.query<RequestRow>(`${requestSelect} WHERE r.id=$1`, [id]);
+    const result = await executor.query<RequestRow>(
+      `SELECT r.*, a.name AS assigned_admin_name,
+         COALESCE((SELECT jsonb_agg(jsonb_build_object('id',s.id,'title',s.title) ORDER BY s.id)
+           FROM request_services rs JOIN services s ON s.id = rs.service_id
+           WHERE rs.request_id = r.id), '[]'::jsonb) AS services
+       FROM requests r LEFT JOIN admins a ON a.id = r.assigned_admin_id
+       WHERE r.id = $1`,
+      [id],
+    );
     if (!result.rows[0]) return null;
     const history = await executor.query<{ id: string; from_status: RequestStatus | null; to_status: RequestStatus; created_at: string | Date }>(
       "SELECT * FROM request_history WHERE request_id=$1 ORDER BY created_at,id", [id],
@@ -88,13 +97,18 @@ export class RequestsRepository {
   }
 
   async update(id: string, dto: UpdateRequestDto, executor: DatabaseExecutor) {
-    const fields: Record<keyof UpdateRequestDto, string> = { status: "status", internalNote: "internal_note", assignedAdminId: "assigned_admin_id" };
-    const changes: string[] = [];
-    const params: unknown[] = [id];
-    for (const key of Object.keys(fields) as (keyof UpdateRequestDto)[]) {
-      if (dto[key] !== undefined) { params.push(dto[key]); changes.push(`${fields[key]}=$${params.length}`); }
-    }
-    await executor.query(`UPDATE requests SET ${changes.join(", ")},updated_at=now() WHERE id=$1`, params);
+    // Separate presence from value so null clears an assignee while omission keeps it.
+    await executor.query(
+      `UPDATE requests SET
+         status = CASE WHEN $2::boolean THEN $3::text ELSE status END,
+         internal_note = CASE WHEN $4::boolean THEN $5::text ELSE internal_note END,
+         assigned_admin_id = CASE WHEN $6::boolean THEN $7::uuid ELSE assigned_admin_id END,
+         updated_at = now()
+       WHERE id = $1`,
+      [id, dto.status !== undefined, dto.status ?? null,
+        dto.internalNote !== undefined, dto.internalNote ?? null,
+        dto.assignedAdminId !== undefined, dto.assignedAdminId ?? null],
+    );
   }
 
   async addHistory(id: string, from: RequestStatus | null, to: RequestStatus, executor: DatabaseExecutor) {

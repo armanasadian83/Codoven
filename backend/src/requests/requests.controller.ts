@@ -1,11 +1,13 @@
 import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from "@nestjs/common";
 import { CreateRequestDto, ListRequestsDto, UpdateRequestDto } from "./requests.dto";
 import { RequestsService } from "./requests.service";
+import { Public } from "../auth/auth.decorators";
 
 @Controller("requests")
 export class RequestsController {
   constructor(private readonly service: RequestsService) {}
 
+  @Public()
   @Post()
   create(@Body() dto: CreateRequestDto) { return this.service.create(dto); }
 

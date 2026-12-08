@@ -58,6 +58,10 @@ export type DashboardResponse = {
 
 export type AdminsResponse = { items: AdminRecord[]; total: number };
 
+export type AdminSession = { admin: AdminRecord; csrfToken: string };
+export type AssigneeRecord = { id: string; name: string; isActive: boolean };
+export type AssigneesResponse = { items: AssigneeRecord[] };
+
 export const requestStatuses: { value: RequestStatus; label: string }[] = [
   { value: "new", label: "جدید" },
   { value: "in_progress", label: "در حال پیگیری" },
