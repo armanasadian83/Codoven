@@ -1,0 +1,34 @@
+[Unit]
+Description=Codoven NestJS API
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=codoven
+Group=codoven
+WorkingDirectory=/opt/codoven/current/backend
+EnvironmentFile=/etc/codoven/api.env
+ExecStart=/usr/local/bin/node /opt/codoven/current/backend/dist/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+StateDirectory=codoven
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=codoven-api
+
+[Install]
+WantedBy=multi-user.target

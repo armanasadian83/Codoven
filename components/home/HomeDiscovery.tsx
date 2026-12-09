@@ -159,10 +159,11 @@ export default function HomeDiscovery({
           <div className={styles.heroContent}>
             <HeroCode />
             <div className={styles.heroCopy}>
-              <h1 id="discovery-title">زیرساختی برای یک سازمان منسجم</h1>
+              <h1 id="discovery-title">فناوری در خدمت نظم و رشد سازمان شما</h1>
               <p>
-                برای شرکت‌ها و سازمان‌ها، وب‌سایت و اتوماسیون می‌سازیم تا
-                فرایندها منظم، اطلاعات یکپارچه و تیم‌ها هماهنگ شوند.
+                وب‌سایت و اتوماسیون را متناسب با فرایندهای کسب‌وکارتان طراحی
+                می‌کنیم تا کارها روان‌تر پیش بروند، اطلاعات یکپارچه شوند و
+                تیم‌ها هماهنگ‌تر کار کنند.
               </p>
               <HeroSearch value={draft} onChange={setDraft} onSearch={search} />
             </div>

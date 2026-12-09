@@ -3,6 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { DatabaseService } from "../database/database.service";
 import { AuthRepository } from "./auth.repository";
 import { PasswordService } from "./password.service";
+import { PASSWORD_LENGTH_MESSAGE, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "./password-policy";
 import type { AuthRequest } from "./auth.types";
 
 export const sessionCookieName = () => process.env.NODE_ENV === "production" ? "__Host-codoven_session" : "codoven_session";
@@ -70,6 +71,9 @@ export class AuthService {
   }
 
   async provisionManager(email: string, name: string, password: string) {
+    if ([...password].length < PASSWORD_MIN_LENGTH || [...password].length > PASSWORD_MAX_LENGTH) {
+      throw new BadRequestException(PASSWORD_LENGTH_MESSAGE);
+    }
     const hash = await this.passwords.hash(password);
     return this.repository.provisionManager(email, name, hash);
   }

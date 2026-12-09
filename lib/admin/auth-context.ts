@@ -2,9 +2,11 @@
 
 import { createContext, useContext } from "react";
 import type { AdminRecord } from "./types";
+import type { AdminRoutes } from "./navigation";
 
 export type AuthStatus = "loading" | "authenticated" | "anonymous" | "error";
 export type AuthValue = {
+  routes: AdminRoutes;
   admin: AdminRecord | null;
   status: AuthStatus;
   error: string;

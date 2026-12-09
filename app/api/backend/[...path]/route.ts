@@ -26,6 +26,7 @@ function allowed(method: string, path: string) {
   if (method === "POST") return ["requests", "admins", "auth/login", "auth/logout"].includes(path);
   if (method === "PATCH") return entityPath.test(path);
   if (method === "PUT") return path === "auth/password";
+  if (method === "DELETE") return requestPath.test(path);
   return false;
 }
 
@@ -131,3 +132,4 @@ export const GET = forward;
 export const POST = forward;
 export const PATCH = forward;
 export const PUT = forward;
+export const DELETE = forward;

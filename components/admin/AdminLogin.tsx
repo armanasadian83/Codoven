@@ -12,7 +12,7 @@ import { useAdminAuth } from "@/lib/admin/auth-context";
 import styles from "./AdminLogin.module.css";
 
 export default function AdminLogin() {
-  const { admin, login, sessionExpired } = useAdminAuth();
+  const { admin, login, sessionExpired, routes } = useAdminAuth();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,8 +25,8 @@ export default function AdminLogin() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     setPasswordChanged(params.get("password") === "changed");
-    if (admin) router.replace(safeAdminDestination(params.get("next"), admin.role));
-  }, [admin, router]);
+    if (admin) router.replace(safeAdminDestination(params.get("next"), routes.dashboard, admin.role));
+  }, [admin, router, routes]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

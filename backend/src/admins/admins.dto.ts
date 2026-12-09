@@ -3,6 +3,7 @@ import {
   IsBoolean, IsEmail, IsIn, IsString, Length, Matches, MaxLength, ValidateIf,
 } from "class-validator";
 import { email, phone, trim } from "../common/transforms";
+import { PASSWORD_LENGTH_MESSAGE, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "../auth/password-policy";
 
 export const ADMIN_ROLES = ["manager", "admin"] as const;
 export type AdminRole = (typeof ADMIN_ROLES)[number];
@@ -30,7 +31,7 @@ export class CreateAdminDto {
 
   @ValidateIf((_object, value) => value !== undefined)
   @IsString()
-  @Length(12, 128, { message: "رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد." })
+  @Length(PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, { message: PASSWORD_LENGTH_MESSAGE })
   password?: string;
 }
 
@@ -64,7 +65,7 @@ export class UpdateAdminDto {
 
   @ValidateIf((_object, value) => value !== undefined)
   @IsString()
-  @Length(12, 128, { message: "رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد." })
+  @Length(PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, { message: PASSWORD_LENGTH_MESSAGE })
   password?: string;
 }
 

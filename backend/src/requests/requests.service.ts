@@ -5,6 +5,9 @@ import { AdminsRepository } from "../admins/admins.repository";
 import { iso } from "../common/transforms";
 import { CreateRequestDto, ListRequestsDto, UpdateRequestDto } from "./requests.dto";
 import { RequestsRepository } from "./requests.repository";
+import { AuthRepository } from "../auth/auth.repository";
+import { tokenHash } from "../auth/auth.service";
+import type { AuthPrincipal } from "../auth/auth.types";
 
 @Injectable()
 export class RequestsService {
@@ -12,6 +15,7 @@ export class RequestsService {
     private readonly repository: RequestsRepository,
     private readonly admins: AdminsRepository,
     private readonly db: DatabaseService,
+    private readonly auth: AuthRepository,
   ) {}
 
   list(query: ListRequestsDto) { return this.repository.list(query); }
@@ -65,6 +69,17 @@ export class RequestsService {
         await this.repository.addHistory(id, current.status, dto.status, executor);
       }
       return this.repository.findById(id, executor);
+    });
+  }
+
+  async remove(id: string, actor: AuthPrincipal): Promise<void> {
+    await this.db.transaction(async (executor) => {
+      // Recheck the live manager session under the same lock used for access changes.
+      await this.auth.lockAdmins(executor);
+      await this.auth.requireActorSession(actor.admin.id, tokenHash(actor.token), executor, true);
+      if (!await this.repository.remove(id, executor)) {
+        throw new NotFoundException("درخواست پیدا نشد.");
+      }
     });
   }
 }

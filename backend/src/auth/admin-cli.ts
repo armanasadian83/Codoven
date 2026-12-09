@@ -7,6 +7,7 @@ import { createConnection } from "node:net";
 import { AppModule } from "../app.module";
 import { AuthService } from "./auth.service";
 import { isEmail } from "class-validator";
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "./password-policy";
 
 function secret(prompt: string): Promise<string> {
   if (!stdin.isTTY || !stdout.isTTY) throw new Error("Use an interactive terminal; password input cannot be piped or passed in arguments.");
@@ -28,7 +29,7 @@ function secret(prompt: string): Promise<string> {
         if (char === "\u0003") { finish(new Error("Cancelled.")); return; }
         if (char === "\r" || char === "\n") { finish(); return; }
         if (char === "\u007f" || char === "\b") value = [...value].slice(0, -1).join("");
-        else if (char >= " " && [...value].length < 129) value += char;
+        else if (char >= " " && [...value].length <= PASSWORD_MAX_LENGTH) value += char;
       }
     };
     stdin.on("data", onData);
@@ -54,9 +55,11 @@ async function main() {
   prompt.close();
   if (!isEmail(email) || email.length > 254) throw new Error("Enter a valid email address.");
   if ([...name].length < 2 || [...name].length > 100 || (name.match(/\p{L}/gu)?.length ?? 0) < 2) throw new Error("Display name requires 2–100 characters and at least two letters.");
-  const password = await secret("Password (12–128 characters; hidden): ");
+  const password = await secret(`Password (${PASSWORD_MIN_LENGTH}–${PASSWORD_MAX_LENGTH} characters; hidden): `);
   const confirmation = await secret("Confirm password (hidden): ");
-  if ([...password].length < 12 || [...password].length > 128) throw new Error("Password must contain 12–128 characters.");
+  if ([...password].length < PASSWORD_MIN_LENGTH || [...password].length > PASSWORD_MAX_LENGTH) {
+    throw new Error(`Password must contain ${PASSWORD_MIN_LENGTH}–${PASSWORD_MAX_LENGTH} characters.`);
+  }
   if (password !== confirmation) throw new Error("Passwords do not match.");
   const app = await NestFactory.createApplicationContext(AppModule, { logger: false });
   try {

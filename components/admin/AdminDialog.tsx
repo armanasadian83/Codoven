@@ -28,7 +28,7 @@ export default function AdminDialog({ admin, onClose, onSaved }: { admin: AdminR
     if (!validName(name.trim())) { setError("نام ادمین باید بین ۲ تا ۱۰۰ نویسه و شامل حداقل دو حرف باشد."); return; }
     const normalizedPhone = normalizePhone(phone);
     if (normalizedPhone && !validPhone(normalizedPhone)) { setError("شماره تماس باید شامل ۸ تا ۱۵ رقم باشد؛ پیش‌شماره بین‌المللی با + نیز پذیرفته می‌شود."); return; }
-    if (password && (password.length < 12 || password.length > 128)) { setError("رمز عبور باید بین ۱۲ تا ۱۲۸ نویسه باشد."); return; }
+    if (password && (password.length < 8 || password.length > 128)) { setError("رمز عبور باید بین ۸ تا ۱۲۸ نویسه باشد."); return; }
     savingRef.current = true;
     setSaving(true); setError("");
     try {
@@ -71,8 +71,8 @@ export default function AdminDialog({ admin, onClose, onSaved }: { admin: AdminR
           </div>
           {!self ? <div className={`${styles.field} ${styles.fullWidth}`}>
             <label htmlFor="admin-password" className={styles.label}>{admin ? "رمز عبور جدید" : "رمز عبور ورود"} <small>اختیاری</small></label>
-            <input id="admin-password" name="adminPassword" className={styles.input} value={password} onChange={(event) => setPassword(event.target.value)} disabled={saving} type="password" minLength={12} maxLength={128} autoComplete="new-password" dir="ltr" aria-describedby="admin-password-help" />
-            <p className={styles.helper} id="admin-password-help">{admin ? "برای حفظ رمز فعلی خالی بگذارید. تعیین رمز جدید، نشست‌های قبلی این عضو را می‌بندد." : "برای فعال شدن ورود این عضو رمز تعیین کنید؛ در غیر این صورت فقط اطلاعات او ثبت می‌شود."} رمز باید بین ۱۲ تا ۱۲۸ نویسه باشد.</p>
+            <input id="admin-password" name="adminPassword" className={styles.input} value={password} onChange={(event) => setPassword(event.target.value)} disabled={saving} type="password" minLength={8} maxLength={128} autoComplete="new-password" dir="ltr" aria-describedby="admin-password-help" />
+            <p className={styles.helper} id="admin-password-help">{admin ? "برای حفظ رمز فعلی خالی بگذارید. تعیین رمز جدید، نشست‌های قبلی این عضو را می‌بندد." : "برای فعال شدن ورود این عضو رمز تعیین کنید؛ در غیر این صورت فقط اطلاعات او ثبت می‌شود."} رمز باید بین ۸ تا ۱۲۸ نویسه باشد.</p>
           </div> : <p className={`${styles.helper} ${styles.fullWidth}`}>برای تغییر رمز خود، از گزینه «رمز عبور» در منوی پنل استفاده کنید.</p>}
         </div>
         {error ? <p className={styles.formError} role="alert">{error}</p> : null}

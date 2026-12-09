@@ -16,7 +16,7 @@ npm run dev
 
 The API listens at `http://127.0.0.1:4000/api/v1`. The Next.js application proxies its API calls to this server, so the browser uses the same frontend origin. `HOST` and `PORT` can be overridden in `.env`. Open `/admin/login` to sign in.
 
-`admin:provision` is a local interactive command: enter your email, display name and a 12–128-character password twice. Password input is hidden, never printed, never accepted in command arguments or environment variables, and cannot be piped. It creates a new active manager or restores an existing record with that email as an active manager and revokes that account's sessions. There are no default credentials, public signup or HTTP bootstrap endpoint. Existing admin records retain their data after migration but cannot log in until a manager provisions a password or this local command is used.
+`admin:provision` is a local interactive command: enter your email, display name and an 8–128-character password twice. Password input is hidden, never printed, never accepted in command arguments or environment variables, and cannot be piped. It creates a new active manager or restores an existing record with that email as an active manager and revokes that account's sessions. There are no default credentials, public signup or HTTP bootstrap endpoint. Existing admin records retain their data after migration but cannot log in until a manager provisions a password or this local command is used.
 
 ```powershell
 npm run build
@@ -77,6 +77,7 @@ All paths below start with `/api/v1`.
 | GET | `/requests` | Signed-in admins; search, filter and paginate requests |
 | GET | `/requests/:id` | Signed-in admins; details and status history |
 | PATCH | `/requests/:id` | Signed-in admins + CSRF; update status, note or assignee |
+| DELETE | `/requests/:id` | Managers + CSRF; permanently delete one request and its service links/history; empty 204 on success |
 | GET | `/admins` | Managers only; search/filter management records |
 | POST | `/admins` | Managers + CSRF; create an admin record, optionally with password |
 | PATCH | `/admins/:id` | Managers + CSRF; edit record/access or reset another person's password |
@@ -104,11 +105,14 @@ Request list queries accept `q` (name or phone), `status`, `serviceId`, `page` (
 
 Request patch bodies accept `status`, `internalNote` (maximum 4000 characters), and `assignedAdminId` (an active admin UUID or `null` to clear). Changing a status appends a history event. Patching the current status does not duplicate history.
 
-Admin creation accepts `name`, `email`, optional `phone` and `password`, and `role` (`manager` or `admin`). Emails are trimmed, lowercased and unique case-insensitively. Admin patch bodies also accept `isActive` and optional `password` for another person. Credential/profile edits and session revocations happen in one transaction. Managers cannot demote, deactivate or reset their own account through admin-record edits; use `/auth/password` with `{currentPassword,newPassword}` for your password. Serialized account transactions preserve at least one active, login-enabled manager. There is no delete endpoint. Admin list queries accept `q` and `isActive=true|false`.
+Permanent request deletion requires a current manager session, a valid CSRF token, an allowed Origin and JSON content type, including when the DELETE body is empty. The transaction rechecks manager access before deleting. Database foreign keys remove the request's selected-service links and status history; service definitions, admins and other requests remain. A missing request returns 404, including a repeated deletion; malformed UUIDs return 400. Deleted requests leave search, pagination and dashboard aggregates immediately and cannot be restored through the application.
+
+Admin creation accepts `name`, `email`, optional `phone` and `password`, and `role` (`manager` or `admin`). Emails are trimmed, lowercased and unique case-insensitively. Admin patch bodies also accept `isActive` and optional `password` for another person. Credential/profile edits and session revocations happen in one transaction. Managers cannot demote, deactivate or reset their own account through admin-record edits; use `/auth/password` with `{currentPassword,newPassword}` for your password. Serialized account transactions preserve at least one active, login-enabled manager. Admin records have no delete endpoint. Admin list queries accept `q` and `isActive=true|false`.
 
 ## Security behavior
 
-- Global authentication is deny-by-default; only explicitly public routes bypass it. Managers administer users; both active roles manage requests.
+- Global authentication is deny-by-default; only explicitly public routes bypass it. Managers administer users and permanently delete requests; both active roles can read and update requests.
+- Newly provisioned, created or replaced passwords must contain 8–128 characters. Login and current-password verification retain their existing bounds for credential compatibility.
 - Passwords use asynchronous Node.js scrypt (`N=131072,r=8,p=1`), random salts and constant-time comparisons. At most two password derivations run concurrently to bound memory. Unknown users incur the same derivation cost.
 - Login generates a random 256-bit opaque session token; the database stores its SHA-256 hash. Sessions expire after 8 hours or 30 minutes idle, with at most ten live sessions per account. Logout removes the token; password, role, activity or email changes revoke all target sessions. Credential state is checked again after hashing to prevent reset/revocation races.
 - Cookies are HttpOnly, SameSite=Strict, Path=/ and host-only. Production uses `__Host-codoven_session; Secure`; development uses `codoven_session`. CSRF tokens are cryptographically bound to the session. No auth tokens are stored in localStorage.

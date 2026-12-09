@@ -1,0 +1,51 @@
+.filtersBox {
+  min-width: 0;
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 28px;
+  background: #e8f4f9;
+}
+
+.filtersHeading { margin-bottom: 20px; }
+.filtersHeading h2 { color: #142536; font-size: 16px; font-weight: 700; line-height: 1.8; }
+
+.filtersBox .filterGrid {
+  grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(160px, .7fr));
+  gap: 18px;
+  padding: 0;
+  border: 0;
+}
+
+.filtersBox .adminFilterGrid { grid-template-columns: minmax(200px, 1fr) minmax(200px, .5fr); }
+.filtersBox input, .filtersBox select { min-height: 48px; border-color: #dcebf2; border-radius: 16px; background: #fff; }
+
+.resultsBox.resultsBox { min-width: 0; border-radius: 28px; }
+.resultsBox .resultsHeading { min-height: 84px; flex-wrap: wrap; gap: 12px 20px; padding: 22px 26px; }
+.titleRow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.titleRow h2 { color: #142536; font-size: 18px; font-weight: 700; line-height: 1.8; }
+.countPill { display: inline-flex; align-items: center; min-height: 29px; padding: 4px 11px; border-radius: 999px; background: #e8f4f9; color: #31647c; font-size: 11px; font-weight: 500; line-height: 1.7; white-space: nowrap; }
+
+@media (max-width: 1050px) {
+  .filtersBox .filterGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .filtersBox .filterGrid > div:first-child { grid-column: 1 / -1; }
+  .filtersBox .adminFilterGrid > div:first-child { grid-column: auto; }
+}
+
+@media (max-width: 760px) {
+  .filtersBox { margin-bottom: 20px; padding: 18px; border-radius: 22px; }
+  .filtersHeading { margin-bottom: 17px; }
+  .filtersHeading h2 { font-size: 15px; }
+  .filtersBox .filterGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 10px; }
+  .filtersBox .adminFilterGrid { grid-template-columns: minmax(0, 1fr); }
+  .filtersBox .adminFilterGrid > div:first-child { grid-column: 1 / -1; }
+  .filtersBox input, .filtersBox select { min-height: 48px; border-radius: 14px; }
+  .resultsBox.resultsBox { border-radius: 22px; }
+  .resultsBox .resultsHeading { min-height: 78px; padding: 18px; }
+  .titleRow { gap: 8px; }
+  .titleRow h2 { font-size: 16px; }
+  .countPill { min-height: 27px; padding-inline: 9px; font-size: 10px; }
+}
+
+@media (max-width: 420px) {
+  .filtersBox .filterGrid { grid-template-columns: minmax(0, 1fr); }
+}

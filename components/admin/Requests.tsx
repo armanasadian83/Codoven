@@ -1,21 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight, Search } from "lucide-react";
-import type { RequestsResponse, ServiceRecord } from "@/lib/admin/types";
+import { CheckCircle2, ChevronLeft, ChevronRight, Search, Trash2 } from "lucide-react";
+import type { RequestSummary, RequestsResponse, ServiceRecord } from "@/lib/admin/types";
 import { requestStatuses } from "@/lib/admin/types";
+import { useAdminAuth } from "@/lib/admin/auth-context";
 import { useResource } from "./useResource";
 import RequestDialog from "./RequestDialog";
+import DeleteRequestDialog from "./DeleteRequestDialog";
 import { EmptyState, ErrorState, formatDate, formatNumber, LoadingState, PageHeader, StatusBadge } from "./ui";
 import styles from "./Admin.module.css";
+import records from "./Records.module.css";
 
 export default function Requests() {
+  const { admin } = useAdminAuth();
+  const canDelete = admin?.role === "manager";
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [serviceId, setServiceId] = useState("");
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<RequestSummary | null>(null);
   const [notice, setNotice] = useState("");
   const params = new URLSearchParams({ page: String(page), pageSize: "10" });
   if (query) params.set("q", query);
@@ -52,6 +58,12 @@ export default function Requests() {
 
   function resetFilters() { setSearch(""); setQuery(""); setStatus(""); setServiceId(""); setPage(1); }
   function refresh() { requests.reload(); services.reload(); }
+  function onDeleted(id: string) {
+    setDeleteTarget(null);
+    if (selectedId === id || new URL(window.location.href).searchParams.get("request") === id) closeRequest();
+    requests.reload();
+    setNotice("درخواست و سوابق آن برای همیشه حذف شدند.");
+  }
   const data = requests.data;
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
   const needsPageCorrection = !requests.loading && !!data && data.page === page && page > totalPages;
@@ -64,8 +76,9 @@ export default function Requests() {
   return <>
     <PageHeader title="درخواست‌ها" description="پیگیری، سازمان‌دهی و مدیریت درخواست‌های همکاری" onRefresh={refresh} refreshing={requests.loading} />
     {notice ? <p className={styles.successBanner} role="status"><CheckCircle2 size={18} aria-hidden="true" />{notice}</p> : null}
-    <section className={styles.surface} aria-label="فهرست درخواست‌ها">
-      <div className={styles.filters}>
+    <section className={records.filtersBox} aria-labelledby="request-filters-heading">
+      <header className={records.filtersHeading}><h2 id="request-filters-heading">فیلتر درخواست‌ها</h2></header>
+      <div className={`${styles.filters} ${records.filterGrid}`}>
         <div className={`${styles.field} ${styles.searchField}`}>
           <label className={styles.label} htmlFor="request-search">جستجو در درخواست‌ها</label>
           <Search size={17} aria-hidden="true" />
@@ -85,18 +98,23 @@ export default function Requests() {
         </div>
       </div>
       {services.error ? <p className={styles.inlineError} role="alert">فهرست خدمات دریافت نشد. <button className={styles.textButton} type="button" onClick={services.reload}>تلاش دوباره</button></p> : null}
-      <div className={styles.countRow}><span>{data ? `${formatNumber(data.total)} درخواست` : "درخواست‌های ثبت‌شده"}</span>{search || status || serviceId ? <button className={styles.textButton} type="button" onClick={resetFilters}>پاک کردن فیلترها</button> : null}</div>
+    </section>
+    <section className={`${styles.surface} ${records.resultsBox}`} aria-label="فهرست درخواست‌ها">
+      <div className={`${styles.countRow} ${records.resultsHeading}`}><div className={records.titleRow}><h2>فهرست درخواست‌ها</h2><span className={records.countPill}>{data ? `${formatNumber(data.total)} درخواست` : "درخواست‌های ثبت‌شده"}</span></div>{search || status || serviceId ? <button className={styles.textButton} type="button" onClick={resetFilters}>پاک کردن فیلترها</button> : null}</div>
       {requests.loading || needsPageCorrection ? <LoadingState /> : requests.error ? <ErrorState message={requests.error} onRetry={requests.reload} /> : data ? <>
         {data.items.length ? <div className={styles.tableScroll}>
           <table className={styles.table} aria-label="درخواست‌های همکاری">
-            <thead><tr><th scope="col">نام و شماره تماس</th><th scope="col">خدمات درخواستی</th><th scope="col">وضعیت</th><th scope="col">مسئول پیگیری</th><th scope="col">تاریخ ثبت</th><th scope="col">جزئیات</th></tr></thead>
+            <thead><tr><th scope="col">نام و شماره تماس</th><th scope="col">خدمات درخواستی</th><th scope="col">وضعیت</th><th scope="col">مسئول پیگیری</th><th scope="col">تاریخ ثبت</th><th scope="col">عملیات</th></tr></thead>
             <tbody>{data.items.map((request) => <tr key={request.id}>
               <td><span className={styles.person}><strong>{request.name}</strong><a className={styles.phone} href={`tel:${request.phone}`}>{request.phone}</a></span></td>
               <td><span className={styles.serviceSummary} title={request.services.map((service) => service.title).join("، ")}>{request.services.map((service) => service.title).join("، ") || "—"}</span></td>
               <td><StatusBadge status={request.status} /></td>
               <td className={styles.muted}>{request.assignedAdmin?.name ?? "تعیین نشده"}</td>
               <td className={styles.muted}><time dateTime={request.createdAt}>{formatDate(request.createdAt)}</time></td>
-              <td><button className={styles.textButton} onClick={() => openRequest(request.id)} type="button" aria-label={`مشاهده درخواست ${request.name}`}>مشاهده درخواست</button></td>
+              <td><div className={styles.requestRowActions}>
+                <button className={styles.textButton} onClick={() => openRequest(request.id)} type="button" aria-label={`مشاهده درخواست ${request.name}`}>مشاهده درخواست</button>
+                {canDelete ? <button className={styles.deleteRequestButton} onClick={() => { setNotice(""); setDeleteTarget(request); }} type="button" aria-label={`حذف دائمی درخواست ${request.name}`} title={`حذف دائمی درخواست ${request.name}`}><Trash2 size={18} strokeWidth={1.7} aria-hidden="true" /></button> : null}
+              </div></td>
             </tr>)}</tbody>
           </table>
         </div> : <EmptyState title={query || status || serviceId ? "درخواستی با این مشخصات پیدا نشد." : "هنوز درخواستی ثبت نشده است."} description={query || status || serviceId ? "عبارت جستجو یا فیلترها را تغییر دهید." : "درخواست‌های ثبت‌شده از فرم تماس در این قسمت قابل پیگیری هستند."} />}
@@ -111,5 +129,6 @@ export default function Requests() {
       </> : null}
     </section>
     {selectedId ? <RequestDialog key={selectedId} requestId={selectedId} onClose={closeRequest} onSaved={() => { closeRequest(); requests.reload(); setNotice("تغییرات درخواست با موفقیت ذخیره شد."); }} /> : null}
+    {canDelete && deleteTarget ? <DeleteRequestDialog key={deleteTarget.id} request={deleteTarget} onClose={() => setDeleteTarget(null)} onDeleted={onDeleted} /> : null}
   </>;
 }

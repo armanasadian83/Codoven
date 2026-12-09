@@ -1,0 +1,94 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(290px, .85fr) minmax(0, 1.9fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.overview, .breakdownPanel, .teamPanel {
+  min-width: 0;
+  border-radius: 30px;
+  padding: 26px;
+}
+.overview {
+  grid-column: 1;
+  grid-row: 1;
+  background: #e8f4f9;
+  text-align: center;
+}
+.overview h2, .breakdownPanel > h2, .teamHeader h2 {
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.7;
+}
+.total {
+  margin-top: 8px;
+  color: #142536;
+  font-size: clamp(54px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.totalLabel { margin-top: 4px; color: #526b7a; font-size: 13px; }
+.summaryAction.summaryAction { width: 100%; margin-top: 22px; justify-content: space-between; min-height: 46px; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.metricCard { min-width: 0; min-height: 97px; padding: 15px 10px 12px; border-radius: 20px; background: #fff; }
+.metricCard h3 { display: flex; align-items: center; justify-content: center; gap: 6px; color: #415b6c; font-size: 11px; font-weight: 500; line-height: 1.8; }
+.metricCard h3 svg { color: #477d98; }
+.metricCard p { margin-top: 6px; color: #142536; font-size: 29px; font-weight: 750; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.recentPanel { grid-column: 2; grid-row: 1; min-height: 460px; padding: 0 7px 18px; }
+.recentPanel .viewRequest { min-height: 36px; background: #142536; color: #fff; }
+.recentPanel .viewRequest:hover { background: #26465f; text-decoration: none; }
+.breakdownPanel { grid-column: 2; grid-row: 2; background: #eef8fc; }
+.breakdownList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; margin-top: 22px; }
+.breakdownItem { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px 10px; min-width: 0; }
+.breakdownTitle { color: #405d70; font-size: 12px; line-height: 1.8; }
+.breakdownCount { color: #263f50; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.barTrack { grid-column: 1 / -1; height: 7px; overflow: hidden; border-radius: 99px; background: #d7e7ef; }
+.barFill { height: 100%; border-radius: inherit; background: #81d4fa; }
+.teamPanel { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; background: linear-gradient(135deg, #a9e3fc, #81d4fa); }
+.teamHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.teamHeader > span { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 15px; background: #ffffff66; color: #17688f; }
+.teamCount { margin-top: 13px; font-size: 52px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.teamLabel { margin-top: 5px; margin-bottom: 5px; color: #365b70; font-size: 12px; line-height: 1.8; }
+.teamPanel .summaryAction { margin-top: auto; }
+.layout:not(:has(.teamPanel)) .breakdownPanel { grid-column: 1 / -1; }
+@media (max-width: 1200px) {
+  .layout { grid-template-columns: minmax(260px, .8fr) minmax(0, 1.25fr); gap: 20px; }
+  .overview, .breakdownPanel, .teamPanel { padding: 22px; }
+  .metricCard h3 { flex-direction: column; gap: 4px; }
+  .metricCard { min-height: 112px; }
+  .breakdownList { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .overview, .recentPanel, .breakdownPanel, .teamPanel { grid-column: 1; grid-row: auto; }
+  .overview { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0 22px; align-items: center; }
+  .overview h2, .total, .totalLabel, .overview .summaryAction { grid-column: 1; }
+  .overview h2 { font-size: 17px; }
+  .overview .metrics { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .metricCard h3 { flex-direction: row; }
+  .metricCard { min-height: 96px; }
+  .recentPanel { min-height: 310px; }
+  .breakdownList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teamPanel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 24px; }
+  .teamHeader { grid-column: 1; }
+  .teamCount { grid-column: 1; margin-top: 4px; }
+  .teamLabel { grid-column: 1; }
+  .teamPanel .summaryAction { grid-column: 2; grid-row: 1 / span 3; min-width: 190px; margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .layout { gap: 18px; }
+  .overview, .breakdownPanel, .teamPanel { padding: 22px 18px; border-radius: 24px; }
+  .overview { display: block; }
+  .overview h2, .breakdownPanel > h2, .teamHeader h2 { font-size: 17px; }
+  .total { font-size: 62px; }
+  .overview .metrics { margin-top: 18px; }
+  .metricCard { border-radius: 18px; }
+  .metricCard h3 { font-size: 11px; }
+  .recentPanel { padding-inline: 0; min-height: 300px; }
+  .breakdownList { grid-template-columns: minmax(0, 1fr); margin-top: 18px; gap: 18px; }
+  .teamPanel { display: flex; gap: 0; }
+  .teamCount { margin-top: 14px; }
+  .teamPanel .summaryAction { min-width: 0; margin-top: 20px; }
+}

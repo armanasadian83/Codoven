@@ -111,6 +111,12 @@ export class RequestsRepository {
     );
   }
 
+  async remove(id: string, executor: DatabaseExecutor): Promise<boolean> {
+    // Foreign keys cascade only this request's service links and status history.
+    const result = await executor.query<{ id: string }>("DELETE FROM requests WHERE id=$1 RETURNING id", [id]);
+    return result.rows.length === 1;
+  }
+
   async addHistory(id: string, from: RequestStatus | null, to: RequestStatus, executor: DatabaseExecutor) {
     await executor.query("INSERT INTO request_history(id,request_id,from_status,to_status) VALUES($1,$2,$3,$4)", [randomUUID(), id, from, to]);
   }

@@ -21,7 +21,7 @@ In a second terminal, open the same `Codoven` folder and run:
 npm run dev -- --hostname 127.0.0.1 --port 3000
 ```
 
-Open http://localhost:3000 for the website and http://localhost:3000/admin for the admin panel. NestJS listens on `127.0.0.1:4000`; Next.js forwards `/api/backend/*` to it. Copy `.env.example` to `.env.local` only if you need to change the backend URL.
+Open http://localhost:3000 for the website. Set `ADMIN_PANEL_ENTRY` privately in `.env.local` to `portal-` followed by 32–64 random URL-safe characters, then open `/<ADMIN_PANEL_ENTRY>/login` for the admin panel. An unset or malformed entry disables the admin pages. NestJS listens on `127.0.0.1:4000`; Next.js forwards `/api/backend/*` to it. Copy `.env.example` to `.env.local` when configuring these settings.
 
 `admin:provision` prompts locally for the first manager account and a hidden password. There are no default credentials or public signup endpoint. Stop the API before provisioning against local PGlite storage; the CLI uses the same database. Existing admin records need a password provisioned before they can sign in.
 
@@ -38,9 +38,13 @@ npm run start -- --hostname 127.0.0.1 --port 3000
 
 ## Admin and backend
 
-The Persian admin panel has its own responsive layout and routes: `/admin/login`, `/admin` (dashboard), `/admin/requests` (enquiries), and `/admin/admins` (admin accounts). Dashboard counts and service breakdowns come from the database. Requests support search, status/service filtering, pagination, status changes, assignments, internal notes, and status history. Signed-in admins can manage enquiries; only managers can view or change admin accounts. Both the API and interface enforce these roles. The account menu supports logout and password changes.
+The Persian admin panel uses a private, runtime-configured entry: `/<ADMIN_PANEL_ENTRY>/login`, `/<ADMIN_PANEL_ENTRY>` (dashboard), and its `/requests` and `/admins` screens. Legacy `/admin` paths and incorrect entries return 404 without disclosing the new address. Private pages send no-referrer, noindex and private/no-store policies; public pages and scripts do not contain the configured entry. Keep the actual value out of Git, public links and `robots.txt`. Changing the private environment setting and restarting Next.js rotates the entry without a rebuild. The unguessable address reduces discovery; authentication, sessions, CSRF, rate limits and role checks still enforce access.
+
+Dashboard counts and service breakdowns come from the database. Requests support search, status/service filtering, pagination, status changes, assignments, internal notes, and status history. Signed-in admins can manage enquiries; only managers can view or change admin accounts. Both the API and interface enforce these roles. The account menu supports logout and password changes.
 
 Authentication uses random opaque session tokens in host-only HttpOnly, SameSite=Strict cookies. The database stores token hashes and scrypt password hashes, with absolute and idle session expiration. State-changing management requests require a session-bound CSRF token and an allowed Origin. Password, role and activity changes revoke the affected account's sessions. Password changes require the current password; manager operations cannot disable or demote the last usable manager. No credentials or session tokens are stored in browser localStorage.
+
+Managers can permanently delete a request from its row's trash button after an explicit confirmation. Deletion also removes that request's service selections and status history, preserves other requests, and refreshes the current filtered list and pagination. The API rechecks the manager's session inside the deletion transaction; staff admins cannot delete requests.
 
 All NestJS endpoints require a session unless explicitly public. The public service catalog, minimal readiness endpoint, login and contact submission have rate limits; unsafe endpoints also require JSON and an allowed Origin. Contact submission remains available without signing in. The Next.js proxy allowlists routes/methods, limits bodies while streaming, forwards only its own session cookie and CSRF header, and marks responses private/no-store. Repository queries use fixed SQL with bound parameters, including filters and partial updates.
 
@@ -54,7 +58,9 @@ For deployment, run both services in production mode over HTTPS, configure the e
 
 By default, the backend persists an embedded PostgreSQL database locally. Set `DATABASE_URL` in `backend/.env` to use a PostgreSQL server instead; see `backend/.env.example` and `backend/README.md` for database configuration. Startup applies pending migrations automatically. `npm run db:migrate` applies migrations explicitly. Local data and environment files are ignored by Git.
 
-- `app/admin/`, `components/admin/`: admin routes, shell, dashboard, request tools and admin forms.
+The production server layout, Caddy domain configuration, systemd services, environment templates, manager provisioning and PGlite backup/restore procedure are documented in [deploy/README.md](deploy/README.md). These deployment assets keep the website and API on private ports 3100/4100 and persist production data outside application releases.
+
+- `app/(admin)/[adminEntry]/`, `components/admin/`: privately routed admin shell, dashboard, request tools and admin forms.
 - `lib/admin/`: frontend API helper and response types.
 - `app/api/backend/[...path]/route.ts`: allowlisted server-side API proxy.
 - `backend/src/`: NestJS application and database adapter.

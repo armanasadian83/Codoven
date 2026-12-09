@@ -9,6 +9,7 @@ import { useResource } from "./useResource";
 import AdminDialog from "./AdminDialog";
 import { EmptyState, ErrorState, formatNumber, LoadingState, PageHeader } from "./ui";
 import styles from "./Admin.module.css";
+import records from "./Records.module.css";
 import { useAdminAuth } from "@/lib/admin/auth-context";
 
 export default function Admins() {
@@ -53,8 +54,9 @@ export default function Admins() {
     <PageHeader title="ادمین‌ها" description="مدیریت اعضای تیم و مسئولان پیگیری درخواست‌ها" onRefresh={admins.reload} refreshing={admins.loading} action={<button className={styles.primaryButton} type="button" onClick={() => openEditor(null)}><Plus size={18} aria-hidden="true" />افزودن ادمین</button>} />
     {notice ? <p className={styles.successBanner} role="status"><CheckCircle2 size={18} aria-hidden="true" />{notice}</p> : null}
     {mutationError ? <p className={styles.formError} role="alert">{mutationError}</p> : null}
-    <section className={styles.surface} aria-label="فهرست ادمین‌ها">
-      <div className={`${styles.filters} ${styles.adminFilters}`}>
+    <section className={records.filtersBox} aria-labelledby="admin-filters-heading">
+      <header className={records.filtersHeading}><h2 id="admin-filters-heading">فیلتر ادمین‌ها</h2></header>
+      <div className={`${styles.filters} ${styles.adminFilters} ${records.filterGrid} ${records.adminFilterGrid}`}>
         <div className={`${styles.field} ${styles.searchField}`}>
           <label className={styles.label} htmlFor="admin-search">جستجو در ادمین‌ها</label><Search size={17} aria-hidden="true" />
           <input className={styles.input} id="admin-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="نام، ایمیل یا شماره تماس…" type="search" maxLength={100} />
@@ -64,7 +66,9 @@ export default function Admins() {
           <select className={styles.select} id="admin-active-filter" value={activeFilter} onChange={(event) => setActiveFilter(event.target.value)}><option value="">همه ادمین‌ها</option><option value="true">فعال</option><option value="false">غیرفعال</option></select>
         </div>
       </div>
-      <div className={styles.countRow}><span>{admins.data ? `${formatNumber(admins.data.total)} ادمین` : "اعضای ثبت‌شده"}</span>{search || activeFilter ? <button className={styles.textButton} type="button" onClick={() => { setSearch(""); setQuery(""); setActiveFilter(""); }}>پاک کردن فیلترها</button> : null}</div>
+    </section>
+    <section className={`${styles.surface} ${records.resultsBox}`} aria-label="فهرست ادمین‌ها">
+      <div className={`${styles.countRow} ${records.resultsHeading}`}><div className={records.titleRow}><h2>فهرست ادمین‌ها</h2><span className={records.countPill}>{admins.data ? `${formatNumber(admins.data.total)} ادمین` : "اعضای ثبت‌شده"}</span></div>{search || activeFilter ? <button className={styles.textButton} type="button" onClick={() => { setSearch(""); setQuery(""); setActiveFilter(""); }}>پاک کردن فیلترها</button> : null}</div>
       {admins.loading ? <LoadingState /> : admins.error ? <ErrorState message={admins.error} onRetry={admins.reload} /> : admins.data ? <>
         {admins.data.items.length ? <div className={styles.tableScroll}>
           <table className={styles.table} aria-label="اعضای تیم کدوون">

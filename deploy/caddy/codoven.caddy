@@ -1,0 +1,10 @@
+# Import this file from the existing Caddyfile. Preserve all other site blocks.
+# Both names must resolve to this server before public TLS verification.
+codoven.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3100
+}
+
+www.codoven.com {
+	redir https://codoven.com{uri} permanent
+}

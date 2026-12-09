@@ -12,6 +12,7 @@ let received;
 let startup = "";
 const session = "a".repeat(64);
 const expiredCookie = "codoven_session=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0";
+const requestId = "e7327331-349b-494b-8ab1-00a2242d1430";
 
 async function unusedPort() {
   const server = net.createServer();
@@ -29,7 +30,9 @@ before(async () => {
     response.setHeader("Content-Type", "application/json");
     if (request.url === "/api/v1/auth/logout") response.setHeader("Set-Cookie", expiredCookie);
     if (request.url === "/api/v1/auth/login") response.setHeader("Set-Cookie", `codoven_session=${session}; Path=/; HttpOnly; SameSite=Strict`);
-    if (request.url === "/api/v1/dashboard?fail=1") {
+    if (request.method === "DELETE" && request.url === `/api/v1/requests/${requestId}`) {
+      response.writeHead(204).end();
+    } else if (request.url === "/api/v1/dashboard?fail=1") {
       response.writeHead(500).end(JSON.stringify({ message: "private upstream exception" }));
     } else if (request.url === "/api/v1/requests?limited=1") {
       response.setHeader("Retry-After", "60");
@@ -72,7 +75,7 @@ test("proxy allows only known API paths and methods and marks responses private"
   assert.equal((await send("unknown")).status, 404);
   assert.equal((await send("auth/register", { method: "POST", headers: writeHeaders(), body: "{}" })).status, 404);
   assert.equal((await send("admins/not-a-uuid", { method: "PATCH", headers: writeHeaders(), body: "{}" })).status, 404);
-  assert.equal((await send("requests", { method: "DELETE" })).status, 405);
+  assert.equal((await send("requests", { method: "DELETE" })).status, 404);
   const response = await send("health");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("cache-control"), /private.*no-store/);
@@ -85,6 +88,33 @@ test("proxy refuses missing origins, cross-site writes and non-JSON bodies", asy
   assert.equal((await send("auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })).status, 403);
   assert.equal((await send("auth/login", { method: "POST", headers: { ...writeHeaders(), "Sec-Fetch-Site": "cross-site" }, body: "{}" })).status, 403);
   assert.equal((await send("auth/login", { method: "POST", headers: { Origin: base, "Content-Type": "text/plain" }, body: "{}" })).status, 415);
+});
+
+test("proxy permits DELETE only for one request UUID and preserves its security headers and empty response", async () => {
+  for (const route of ["requests", "requests/not-a-uuid", `admins/${requestId}`, `requests/${requestId}/history`]) {
+    assert.equal((await send(route, { method: "DELETE", headers: writeHeaders() })).status, 404);
+  }
+  const route = `requests/${requestId}`;
+  assert.equal((await send(route, { method: "DELETE", headers: { "Content-Type": "application/json" } })).status, 403);
+  assert.equal((await send(route, { method: "DELETE", headers: { ...writeHeaders(), "Sec-Fetch-Site": "cross-site" } })).status, 403);
+  assert.equal((await send(route, { method: "DELETE", headers: { Origin: base, "Content-Type": "text/plain" } })).status, 415);
+  const response = await send(route, {
+    method: "DELETE",
+    headers: {
+      ...writeHeaders(), Cookie: `other_secret=private; __Host-codoven_session=${session}`,
+      "X-CSRF-Token": "d".repeat(43), "X-Admin-Role": "manager", Authorization: "Bearer forged",
+    },
+  });
+  assert.equal(response.status, 204);
+  assert.equal(await response.text(), "");
+  assert.match(response.headers.get("cache-control"), /private.*no-store/);
+  assert.equal(received.path, `/api/v1/${route}`);
+  assert.equal(received.method, "DELETE");
+  assert.equal(received.headers.cookie, `__Host-codoven_session=${session}`);
+  assert.equal(received.headers["x-csrf-token"], "d".repeat(43));
+  assert.equal(received.headers.origin, base);
+  assert.equal(received.headers.authorization, undefined);
+  assert.equal(received.headers["x-admin-role"], undefined);
 });
 
 test("proxy forwards only its own session cookie and CSRF header, never identity or IP claims", async () => {
