@@ -22,10 +22,10 @@ export class CreateRequestDto {
   phone!: string;
 
   @IsArray()
-  @ArrayMinSize(1, { message: "حداقل یک خدمت انتخاب کنید." })
+  @ArrayMinSize(1, { message: "حداقل یک سرویس انتخاب کنید." })
   @ArrayMaxSize(7)
   @ArrayUnique()
-  @IsIn(SERVICE_IDS, { each: true, message: "خدمت انتخاب‌شده معتبر نیست." })
+  @IsIn(SERVICE_IDS, { each: true, message: "سرویس انتخاب‌شده معتبر نیست." })
   serviceIds!: string[];
 
   @Transform(trim)

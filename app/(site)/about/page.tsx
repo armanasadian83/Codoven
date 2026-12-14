@@ -27,7 +27,7 @@ export default function AboutPage() {
           </p>
           <div className={styles.heroActions}>
             <Link href="/services" className={styles.primary}>
-              آشنایی با خدمات<ArrowUpLeft size={20} strokeWidth={1.7} aria-hidden="true" />
+              آشنایی با سرویس‌ها<ArrowUpLeft size={20} strokeWidth={1.7} aria-hidden="true" />
             </Link>
             <Link href="/process" className={styles.processLink}>مسیر همکاری با کدوون</Link>
           </div>

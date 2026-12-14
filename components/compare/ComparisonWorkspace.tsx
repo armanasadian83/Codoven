@@ -164,7 +164,7 @@ export default function ComparisonWorkspace({
         <p className={styles.scrollHint}><ArrowLeftRight size={16} aria-hidden="true" />برای دیدن همه راهکارها، جدول را به چپ و راست بکشید.</p>
         <div className={styles.scrollRegion} role="region" aria-label="جدول مقایسه راهکارها" aria-describedby="compare-table-note" tabIndex={0}>
           <table className={styles.table}>
-            <caption className="sr-only">مقایسه حداکثر سه خدمت کدوون از نظر کاربرد، فرایند و مسیر توسعه</caption>
+            <caption className="sr-only">مقایسه حداکثر سه سرویس کدوون از نظر کاربرد، فرایند و مسیر توسعه</caption>
             <colgroup><col className={styles.labelColumn} /><col /><col /><col /></colgroup>
             <thead>
               <tr>
@@ -213,7 +213,7 @@ export default function ComparisonWorkspace({
               )}
             </tbody>
             {ids.length ? (
-              <tfoot><tr><th scope="row">بیشتر بدانید</th>{slots.map((service, index) => <td key={index}>{service ? <Link className={styles.serviceLink} href={`/services/${service.id}`} aria-label={`مشاهده خدمت ${service.title}`}>مشاهده خدمت<ArrowUpLeft size={17} aria-hidden="true" /></Link> : <span aria-hidden="true">—</span>}</td>)}</tr></tfoot>
+              <tfoot><tr><th scope="row">بیشتر بدانید</th>{slots.map((service, index) => <td key={index}>{service ? <Link className={styles.serviceLink} href={`/services/${service.id}`} aria-label={`مشاهده سرویس ${service.title}`}>مشاهده سرویس<ArrowUpLeft size={17} aria-hidden="true" /></Link> : <span aria-hidden="true">—</span>}</td>)}</tr></tfoot>
             ) : null}
           </table>
         </div>

@@ -36,7 +36,7 @@ function validate(fields: Fields): Errors {
   if (!isEmail && !isPhone)
     errors.contact = "یک شماره تماس معتبر یا نشانی ایمیل وارد کنید.";
   if (!services.some((service) => service.id === fields.service))
-    errors.service = "لطفاً یک خدمت را انتخاب کنید.";
+    errors.service = "لطفاً یک سرویس را انتخاب کنید.";
   if (fields.description.trim().length < 10)
     errors.description = "لطفاً پروژه‌تان را کمی توضیح دهید (حداقل ۱۰ حرف).";
   return errors;
@@ -87,7 +87,7 @@ export default function ProjectBrief() {
       "",
       `نام: ${fields.name.trim()}`,
       `راه ارتباطی: ${fields.contact.trim()}`,
-      `خدمت موردنظر: ${selectedService?.title ?? ""}`,
+      `سرویس موردنظر: ${selectedService?.title ?? ""}`,
       "",
       "درباره پروژه:",
       fields.description.trim(),
@@ -137,7 +137,7 @@ export default function ProjectBrief() {
             </dd>
           </div>
           <div>
-            <dt>خدمت موردنظر</dt>
+            <dt>سرویس موردنظر</dt>
             <dd>{selectedService?.title}</dd>
           </div>
           <div>
@@ -203,7 +203,7 @@ export default function ProjectBrief() {
         {fieldError("contact")}
       </div>
       <div className={styles.field}>
-        <label htmlFor="brief-service">خدمت موردنظر</label>
+        <label htmlFor="brief-service">سرویس موردنظر</label>
         <select
           id="brief-service"
           name="service"

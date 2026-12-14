@@ -91,20 +91,20 @@ export default function Requests() {
           </select>
         </div>
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="request-service-filter">خدمت مورد نیاز</label>
+          <label className={styles.label} htmlFor="request-service-filter">سرویس مورد نیاز</label>
           <select className={styles.select} id="request-service-filter" value={serviceId} disabled={services.loading || !!services.error} onChange={(event) => { setServiceId(event.target.value); setPage(1); }}>
-            <option value="">{services.loading ? "در حال دریافت خدمات…" : "همه خدمات"}</option>{services.data?.items.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
+            <option value="">{services.loading ? "در حال دریافت سرویس‌ها…" : "همه سرویس‌ها"}</option>{services.data?.items.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}
           </select>
         </div>
       </div>
-      {services.error ? <p className={styles.inlineError} role="alert">فهرست خدمات دریافت نشد. <button className={styles.textButton} type="button" onClick={services.reload}>تلاش دوباره</button></p> : null}
+      {services.error ? <p className={styles.inlineError} role="alert">فهرست سرویس‌ها دریافت نشد. <button className={styles.textButton} type="button" onClick={services.reload}>تلاش دوباره</button></p> : null}
     </section>
     <section className={`${styles.surface} ${records.resultsBox}`} aria-label="فهرست درخواست‌ها">
       <div className={`${styles.countRow} ${records.resultsHeading}`}><div className={records.titleRow}><h2>فهرست درخواست‌ها</h2><span className={records.countPill}>{data ? `${formatNumber(data.total)} درخواست` : "درخواست‌های ثبت‌شده"}</span></div>{search || status || serviceId ? <button className={styles.textButton} type="button" onClick={resetFilters}>پاک کردن فیلترها</button> : null}</div>
       {requests.loading || needsPageCorrection ? <LoadingState /> : requests.error ? <ErrorState message={requests.error} onRetry={requests.reload} /> : data ? <>
         {data.items.length ? <div className={styles.tableScroll}>
           <table className={styles.table} aria-label="درخواست‌های همکاری">
-            <thead><tr><th scope="col">نام و شماره تماس</th><th scope="col">خدمات درخواستی</th><th scope="col">وضعیت</th><th scope="col">مسئول پیگیری</th><th scope="col">تاریخ ثبت</th><th scope="col">عملیات</th></tr></thead>
+            <thead><tr><th scope="col">نام و شماره تماس</th><th scope="col">سرویس‌های درخواستی</th><th scope="col">وضعیت</th><th scope="col">مسئول پیگیری</th><th scope="col">تاریخ ثبت</th><th scope="col">عملیات</th></tr></thead>
             <tbody>{data.items.map((request) => <tr key={request.id}>
               <td><span className={styles.person}><strong>{request.name}</strong><a className={styles.phone} href={`tel:${request.phone}`}>{request.phone}</a></span></td>
               <td><span className={styles.serviceSummary} title={request.services.map((service) => service.title).join("، ")}>{request.services.map((service) => service.title).join("، ") || "—"}</span></td>

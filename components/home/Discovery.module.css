@@ -202,27 +202,37 @@
   background: var(--pale);
   color: var(--link);
 }
-.quickSearches {
-  display: flex;
+.heroActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 510px);
+  gap: 14px;
+  margin: 22px auto 0;
+}
+.heroActionPrimary, .heroActionSecondary {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 50px;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 15px 34px;
-  margin-top: 18px;
-}
-.quickSearches button {
-  min-height: 34px;
-  padding: 3px 4px;
-  border: 0;
-  background: transparent;
-  color: var(--link);
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid #142536;
+  border-radius: 999px;
+  color: #fff;
+  background: #142536;
   font-size: 15px;
-  font-weight: 650;
-  cursor: pointer;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease;
 }
-.quickSearches button:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.heroActionPrimary:hover { background: #26465f; border-color: #26465f; }
+.heroActionSecondary { border-color: #b6dceb; background: #fff; color: #17688f; }
+.heroActionSecondary:hover { background: #eaf7fe; border-color: #81d4fa; }
+.heroActions a:focus-visible {
+  outline: 3px solid #17688f;
+  outline-offset: 4px;
 }
 .audiences {
   position: relative;
@@ -856,12 +866,15 @@
     padding-inline: 13px;
     font-size: 14px;
   }
-  .quickSearches {
-    gap: 7px 15px;
-    margin-top: 13px;
+  .heroActions {
+    gap: 10px;
+    margin-top: 17px;
   }
-  .quickSearches button {
-    font-size: 12px;
+  .heroActionPrimary, .heroActionSecondary {
+    min-height: 46px;
+    gap: 7px;
+    padding: 10px;
+    font-size: 13px;
   }
   .audiences {
     padding: 14px 5px;
@@ -1001,4 +1014,5 @@
   .card {
     transition: none;
   }
+  .heroActionPrimary, .heroActionSecondary { transition: none; }
 }

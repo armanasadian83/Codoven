@@ -226,7 +226,7 @@ export default function ContactWizard() {
 
                   {step === 2 ? (
                     <fieldset className={styles.serviceFieldset} id="contact-services" aria-invalid={Boolean(error)} aria-describedby={`contact-hint${error ? " contact-error" : ""}`}>
-                      <legend className="sr-only">خدمات موردنیاز، انتخاب چندگانه</legend>
+                      <legend className="sr-only">سرویس‌های موردنیاز، انتخاب چندگانه</legend>
                       <div className={styles.serviceGrid}>
                         {services.map((service) => {
                           const Icon = icons[service.icon];

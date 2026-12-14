@@ -207,7 +207,7 @@ export default function ServiceComparison({
                         href={`/services/${service.id}`}
                         className={styles.serviceLink}
                       >
-                        مشاهده خدمت
+                        مشاهده سرویس
                         <span className={styles.srOnly}> {service.title}</span>
                       </Link>
                     ) : (

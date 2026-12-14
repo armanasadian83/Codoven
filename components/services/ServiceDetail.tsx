@@ -84,7 +84,7 @@ export default function ServiceDetail({ service, content }: {
           <nav className={styles.breadcrumbs} aria-label="مسیر صفحه">
             <ol>
               <li><Link href="/">خانه</Link><ChevronLeft size={14} aria-hidden="true" /></li>
-              <li><Link href="/#catalog">خدمات کدوون</Link><ChevronLeft size={14} aria-hidden="true" /></li>
+              <li><Link href="/#catalog">سرویس‌های کدوون</Link><ChevronLeft size={14} aria-hidden="true" /></li>
               <li aria-current="page">{service.title}</li>
             </ol>
           </nav>
@@ -116,7 +116,7 @@ export default function ServiceDetail({ service, content }: {
         </div>
       </div>
 
-      <nav className={styles.sectionNav} aria-label="بخش‌های این خدمت">
+      <nav className={styles.sectionNav} aria-label="بخش‌های این سرویس">
         <div className={`container ${styles.sectionNavInner}`}>
           <a href="#use-cases">کاربردها</a>
           <a href="#capabilities">دامنه راهکار</a>
@@ -182,7 +182,7 @@ export default function ServiceDetail({ service, content }: {
         <div className={styles.sectionIntro}>
           <HelpCircle size={36} strokeWidth={1.6} className={styles.sectionIcon} aria-hidden="true" />
           <h2 id="questions-title">پیش از شروع، پاسخ چند سؤال</h2>
-          <p>برای سنجیدن تناسب این خدمت با سازمانتان، از این پرسش‌ها شروع کنید. جزئیات راهکار در مرحله شناخت و تعیین محدوده روشن می‌شود.</p>
+          <p>برای سنجیدن تناسب این سرویس با سازمانتان، از این پرسش‌ها شروع کنید. جزئیات راهکار در مرحله شناخت و تعیین محدوده روشن می‌شود.</p>
         </div>
         <div className={styles.faqList}>
           {content.faqs.map((item, index) => (
@@ -196,7 +196,7 @@ export default function ServiceDetail({ service, content }: {
 
       <section id="start" className={`${styles.startBand} ${styles.anchor}`} aria-labelledby="start-title">
         <div className={`container ${styles.startInner}`}>
-          <div><h2 id="start-title">نقطه شروع، شناخت نیاز سازمان شماست.</h2><p>چک‌لیست این خدمت را دریافت کنید و فرایندها، اطلاعات و اولویت‌های تیم را برای جلسه بررسی نیازها آماده کنید.</p></div>
+          <div><h2 id="start-title">نقطه شروع، شناخت نیاز سازمان شماست.</h2><p>چک‌لیست این سرویس را دریافت کنید و فرایندها، اطلاعات و اولویت‌های تیم را برای جلسه بررسی نیازها آماده کنید.</p></div>
           <ServiceChecklist serviceId={service.id} serviceTitle={service.title} questions={content.discovery} deliverables={content.deliverables} />
         </div>
       </section>

@@ -159,7 +159,7 @@ export default function HomeDiscovery({
           <div className={styles.heroContent}>
             <HeroCode />
             <div className={styles.heroCopy}>
-              <h1 id="discovery-title">فناوری در خدمت نظم و رشد سازمان شما</h1>
+              <h1 id="discovery-title">فناوری برای نظم و رشد سازمان شما</h1>
               <p>
                 وب‌سایت و اتوماسیون را متناسب با فرایندهای کسب‌وکارتان طراحی
                 می‌کنیم تا کارها روان‌تر پیش بروند، اطلاعات یکپارچه شوند و
@@ -227,7 +227,7 @@ export default function HomeDiscovery({
         <h2 id="catalog-title" className={styles.sectionTitle}>
           راهکارهای متناسب با ساختار شما
         </h2>
-        <div className={styles.categories} aria-label="دسته‌بندی خدمات">
+        <div className={styles.categories} aria-label="دسته‌بندی سرویس‌ها">
           {categories.map(({ id, label }) => (
             <button
               type="button"
@@ -285,7 +285,7 @@ export default function HomeDiscovery({
                       href={`/services/${service.id}`}
                       className={styles.profileLink}
                     >
-                      مشاهده خدمت
+                      مشاهده سرویس
                     </Link>
                     <label className={styles.compareChoice}>
                       <input
@@ -308,13 +308,13 @@ export default function HomeDiscovery({
           <div className={styles.emptyState}>
             <SearchX size={35} strokeWidth={1.5} aria-hidden="true" />
             <h3>راهکاری با این جستجو پیدا نشد.</h3>
-            <p>عبارت دیگری را امتحان کنید یا همه خدمات کدوون را ببینید.</p>
+            <p>عبارت دیگری را امتحان کنید یا همه سرویس‌های کدوون را ببینید.</p>
             <button
               type="button"
               className="button button-outline"
               onClick={clearFilters}
             >
-              نمایش همه خدمات
+              نمایش همه سرویس‌ها
             </button>
           </div>
         )}

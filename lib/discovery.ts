@@ -19,7 +19,7 @@ type ServiceDetails = {
 const details: Record<ServiceId, ServiceDetails> = {
   website: {
     summary:
-      "وب‌سایتی متصل به فرایندهای شرکت شما؛ از معرفی خدمات تا ثبت و پیگیری درخواست‌ها.",
+      "وب‌سایتی متصل به فرایندهای شرکت شما؛ از معرفی سرویس‌ها تا ثبت و پیگیری درخواست‌ها.",
     platform: "وب اختصاصی",
     features: [
       "طراحی واکنش‌گرا و متناسب با برند",
@@ -69,7 +69,7 @@ const details: Record<ServiceId, ServiceDetails> = {
       delivery: "ربات اختصاصی تلگرام",
       content: "فرمان‌ها و پیام‌های قابل مدیریت",
       customization: "متناسب با سناریوهای ربات",
-      output: "ربات متصل به خدمات شما",
+      output: "ربات متصل به سرویس‌های شما",
     },
   },
   ai: {
@@ -103,7 +103,7 @@ const details: Record<ServiceId, ServiceDetails> = {
   },
   mobile: {
     summary:
-      "دسترسی همکاران و مشتریان به خدمات و سامانه‌های شرکت، در یک تجربه موبایلی متصل به ساختار شما.",
+      "دسترسی همکاران و مشتریان به سرویس‌ها و سامانه‌های شرکت، در یک تجربه موبایلی متصل به ساختار شما.",
     platform: "Android و iOS",
     features: [
       "رابط کاربری متناسب با کاربران",
@@ -122,7 +122,7 @@ const details: Record<ServiceId, ServiceDetails> = {
       "mobile",
     ],
     comparison: {
-      audience: "محصولات و خدمات موبایلی",
+      audience: "محصولات و سرویس‌های موبایلی",
       delivery: "توسعه اپلیکیشن موبایل",
       content: "متصل به پنل یا سامانه پروژه",
       customization: "متناسب با تجربه کاربری محصول",
@@ -239,7 +239,7 @@ export const categories: {
     ids: ["crm", "cms", "website"],
   },
   { id: "mobile", label: "اپلیکیشن موبایل", ids: ["mobile"] },
-  { id: "all", label: "همه خدمات", ids: services.map(({ id }) => id) },
+  { id: "all", label: "همه سرویس‌ها", ids: services.map(({ id }) => id) },
 ];
 
 export const comparisonRows: { key: keyof ComparisonFields; label: string }[] =

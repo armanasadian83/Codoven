@@ -42,7 +42,7 @@ const icons: Record<CatalogService["icon"], LucideIcon> = {
 };
 
 const pickerCategories = [
-  { id: "all", label: "همه خدمات" },
+  { id: "all", label: "همه سرویس‌ها" },
   { id: "web", label: "وب و فروشگاه" },
   { id: "automation", label: "اتوماسیون" },
   { id: "business", label: "سازمانی" },
@@ -214,7 +214,7 @@ export default function ServicePicker({
         </div>
 
         <p className={styles.footer}>
-          برای دیدن جزئیات هر راهکار، <Link href="/services" onClick={onClose}>صفحه خدمات</Link> را ببینید.
+          برای دیدن جزئیات هر راهکار، <Link href="/services" onClick={onClose}>صفحه سرویس‌ها</Link> را ببینید.
         </p>
       </div>
     </dialog>

@@ -66,7 +66,7 @@ export default function ServiceChecklist({
         className={`button button-primary ${styles.button}`}
         onClick={downloadChecklist}
       >
-        دریافت چک‌لیست این خدمت
+        دریافت چک‌لیست این سرویس
         <Download size={20} strokeWidth={1.7} aria-hidden="true" />
       </button>
       <p

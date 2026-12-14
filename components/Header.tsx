@@ -3,28 +3,45 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpLeft, Menu, Search, X } from "lucide-react";
+import {
+  ArrowUpLeft, ChevronLeft, Columns2, House, Info, LayoutGrid, Menu, Search, Workflow, X,
+} from "lucide-react";
 import Wordmark from "@/components/Wordmark";
 
 const navigation = [
-  { href: "/", label: "خانه" },
-  { href: "/services", label: "خدمات" },
-  { href: "/compare", label: "مقایسه" },
-  { href: "/process", label: "مسیر همکاری" },
-  { href: "/about", label: "درباره ما" },
+  { href: "/", label: "خانه", Icon: House },
+  { href: "/services", label: "سرویس‌ها", Icon: LayoutGrid },
+  { href: "/compare", label: "مقایسه", Icon: Columns2 },
+  { href: "/process", label: "مسیر همکاری", Icon: Workflow },
+  { href: "/about", label: "درباره ما", Icon: Info },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    setOpen(false);
+    drawer.current?.close();
   }, [pathname]);
 
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 960px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (!event.matches) drawer.current?.close();
+    };
+    mobile.addEventListener("change", closeOnDesktop);
+    return () => mobile.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   function closeMenu() {
-    setOpen(false);
+    drawer.current?.close();
+  }
+
+  function openMenu() {
+    if (!drawer.current || drawer.current.open) return;
+    drawer.current.showModal();
+    setOpen(true);
   }
 
   function isActive(href: string) {
@@ -38,21 +55,12 @@ export default function Header() {
       <a className="skip-link" href="#main">
         رفتن به محتوای اصلی
       </a>
-      <header
-        className="site-header"
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && open) {
-            setOpen(false);
-            toggleRef.current?.focus();
-          }
-        }}
-      >
+      <header className="site-header">
         <div className="container header-inner">
           <Link
             href="/"
             className="brand-link"
             aria-label="کدوون، خانه"
-            onClick={closeMenu}
           >
             <Wordmark />
           </Link>
@@ -61,16 +69,16 @@ export default function Header() {
             role="search"
             action="/#catalog"
             method="get"
-            aria-label="جستجوی خدمات کدوون"
+            aria-label="جستجوی سرویس‌های کدوون"
           >
             <input
               type="search"
               name="q"
               maxLength={200}
-              placeholder="جستجو در خدمات"
-              aria-label="جستجوی سراسری خدمات"
+              placeholder="جستجو در سرویس‌ها"
+              aria-label="جستجوی سراسری سرویس‌ها"
             />
-            <button type="submit" aria-label="جستجوی خدمات">
+            <button type="submit" aria-label="جستجوی سرویس‌ها">
               <Search size={18} strokeWidth={1.7} aria-hidden="true" />
             </button>
           </form>
@@ -81,7 +89,6 @@ export default function Header() {
                 href={href}
                 className={isActive(href) ? "active" : undefined}
                 aria-current={isActive(href) ? "page" : undefined}
-                onClick={closeMenu}
               >
                 {label}
               </Link>
@@ -90,30 +97,42 @@ export default function Header() {
           <Link
             href="/contact"
             className="button button-outline header-cta"
-            onClick={closeMenu}
           >
             شروع یک گفتگو
             <ArrowUpLeft size={21} aria-hidden="true" />
           </Link>
           <button
-            ref={toggleRef}
             className="menu-toggle"
             type="button"
-            aria-label={open ? "بستن منو" : "باز کردن منو"}
+            aria-label="باز کردن منو"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen(!open)}
+            aria-haspopup="dialog"
+            onClick={openMenu}
           >
-            {open ? <X /> : <Menu />}
+            <Menu aria-hidden="true" />
           </button>
         </div>
-        {open ? (
-          <nav
-            id="mobile-menu"
-            className="mobile-nav"
-            aria-label="ناوبری موبایل"
-          >
-            {navigation.map(({ href, label }) => (
+      </header>
+      <dialog
+        ref={drawer}
+        id="mobile-menu"
+        className="mobile-drawer"
+        aria-label="منوی کدوون"
+        onClose={(event) => setOpen(event.currentTarget.open)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
+      >
+        <div className="mobile-drawer-panel">
+          <div className="mobile-drawer-header">
+            <Wordmark />
+            <button type="button" className="mobile-drawer-close" aria-label="بستن منو" onClick={closeMenu}>
+              <X size={21} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
+          <nav className="mobile-nav" aria-label="ناوبری موبایل">
+            {navigation.map(({ href, label, Icon }) => (
               <Link
                 key={href}
                 href={href}
@@ -121,17 +140,20 @@ export default function Header() {
                 aria-current={isActive(href) ? "page" : undefined}
                 onClick={closeMenu}
               >
-                {label}
-                <ArrowUpLeft size={18} aria-hidden="true" />
+                <span className="mobile-nav-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
+                <span>{label}</span>
+                <ChevronLeft size={16} aria-hidden="true" />
               </Link>
             ))}
-            <Link href="/contact" onClick={closeMenu}>
+          </nav>
+          <div className="mobile-drawer-actions">
+            <Link href="/contact" className="button mobile-drawer-cta" aria-current={isActive("/contact") ? "page" : undefined} onClick={closeMenu}>
               شروع یک گفتگو
               <ArrowUpLeft size={18} aria-hidden="true" />
             </Link>
-          </nav>
-        ) : null}
-      </header>
+          </div>
+        </div>
+      </dialog>
     </>
   );
 }

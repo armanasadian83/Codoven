@@ -40,7 +40,7 @@ export default function Dashboard() {
         <div className={styles.panelHeader}><h2>آخرین درخواست‌ها</h2><Link href={routes.requests} className={styles.textButton}>مشاهده همه <ArrowLeft size={15} aria-hidden="true" /></Link></div>
         <div className={styles.tableScroll}>
           <table className={styles.table} aria-label="پنج درخواست اخیر">
-            <thead><tr><th scope="col">نام و شماره تماس</th><th scope="col">خدمت</th><th scope="col">وضعیت</th><th scope="col">تاریخ</th><th scope="col"><span className="sr-only">جزئیات</span></th></tr></thead>
+            <thead><tr><th scope="col">نام و شماره تماس</th><th scope="col">سرویس</th><th scope="col">وضعیت</th><th scope="col">تاریخ</th><th scope="col"><span className="sr-only">جزئیات</span></th></tr></thead>
             <tbody>{data.recentRequests.map((request) => <tr key={request.id}>
               <td><span className={styles.person}><strong>{request.name}</strong><span className={styles.phone}>{request.phone}</span></span></td>
               <td><span className={styles.serviceSummary} title={request.services.map((service) => service.title).join("، ")}>{request.services.map((service) => service.title).join("، ") || "—"}</span></td>
@@ -53,11 +53,11 @@ export default function Dashboard() {
       </section>
 
       <section className={dashboard.breakdownPanel} aria-labelledby="service-breakdown-title">
-        <h2 id="service-breakdown-title">درخواست‌ها بر اساس خدمت</h2>
+        <h2 id="service-breakdown-title">درخواست‌ها بر اساس سرویس</h2>
         {data.serviceBreakdown.length ? <div className={dashboard.breakdownList}>{data.serviceBreakdown.map((service) => <div className={dashboard.breakdownItem} key={service.serviceId}>
           <span className={dashboard.breakdownTitle}>{service.title}</span><span className={dashboard.breakdownCount}>{formatNumber(service.count)}</span>
           <div className={dashboard.barTrack} aria-hidden="true"><div className={dashboard.barFill} style={{ width: `${service.count / largestCount * 100}%` }} /></div>
-        </div>)}</div> : <EmptyState title="خدمتی برای نمایش وجود ندارد." description="آمار درخواست‌ها برای خدمات ثبت‌شده نمایش داده می‌شود." />}
+        </div>)}</div> : <EmptyState title="سرویسی برای نمایش وجود ندارد." description="آمار درخواست‌ها برای سرویس‌های ثبت‌شده نمایش داده می‌شود." />}
       </section>
 
       {admin?.role === "manager" ? <section className={dashboard.teamPanel} aria-labelledby="team-summary-title">

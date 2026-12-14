@@ -62,7 +62,7 @@ function RequestEditor({ request, admins, adminsLoading, adminsError, retryAdmin
         <div><dt>تاریخ ثبت</dt><dd><time dateTime={request.createdAt}>{formatDateTime(request.createdAt)}</time></dd></div>
         <div><dt>وضعیت فعلی</dt><dd><StatusBadge status={request.status} /></dd></div>
       </dl>
-      <div><h3 className={styles.sectionTitle}>خدمات درخواستی</h3><div className={styles.chips}>{request.services.map((service) => <span className={styles.chip} key={service.id}>{service.title}</span>)}</div></div>
+      <div><h3 className={styles.sectionTitle}>سرویس‌های درخواستی</h3><div className={styles.chips}>{request.services.map((service) => <span className={styles.chip} key={service.id}>{service.title}</span>)}</div></div>
       <section className={styles.description}><h3>شرح درخواست</h3><p>{request.description || "توضیحی ثبت نشده است."}</p></section>
       <div className={styles.formGrid}>
         <div className={styles.field}>

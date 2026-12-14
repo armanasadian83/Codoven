@@ -32,7 +32,7 @@ export const comparisonPresets: {
   {
     id: "web",
     label: "وب‌سایت یا وردپرس",
-    description: "دو مسیر برای حضور دیجیتال و ارائه خدمات",
+    description: "دو مسیر برای حضور دیجیتال و ارائه سرویس‌ها",
     serviceIds: ["website", "wordpress"],
   },
   {

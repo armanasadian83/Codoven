@@ -43,7 +43,7 @@ export default function DeleteRequestDialog({ request, onClose, onDeleted }: {
     <div className={styles.dialogBody}>
       <div className={styles.deleteWarning}>
         <TriangleAlert size={22} strokeWidth={1.7} aria-hidden="true" />
-        <p>با تأیید حذف، این درخواست به‌همراه خدمات انتخاب‌شده و تمام سوابق پیگیری آن برای همیشه حذف می‌شود.</p>
+        <p>با تأیید حذف، این درخواست به‌همراه سرویس‌های انتخاب‌شده و تمام سوابق پیگیری آن برای همیشه حذف می‌شود.</p>
       </div>
       <dl className={styles.detailMeta}>
         <div><dt>نام متقاضی</dt><dd>{request.name}</dd></div>

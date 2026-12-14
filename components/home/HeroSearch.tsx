@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowUpLeft, Search } from "lucide-react";
 import { searchServices } from "@/lib/discovery";
 import styles from "./Discovery.module.css";
@@ -127,12 +128,9 @@ export default function HeroSearch({ value, onChange, onSearch }: Props) {
           </ul>
         ) : null}
       </form>
-      <div className={styles.quickSearches} aria-label="جستجوهای پیشنهادی">
-        {["وب‌سایت سازمانی", "اتوماسیون", "هوش مصنوعی", "CRM"].map((term) => (
-          <button key={term} type="button" onClick={() => choose(term)}>
-            {term}
-          </button>
-        ))}
+      <div className={styles.heroActions} aria-label="شروع همکاری و مشاهده سرویس‌ها">
+        <Link href="/contact" className={styles.heroActionPrimary}>ثبت درخواست<ArrowUpLeft size={18} strokeWidth={1.7} aria-hidden="true" /></Link>
+        <Link href="/services" className={styles.heroActionSecondary}>تمامی سرویس ها</Link>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import Wordmark from "@/components/Wordmark";
 
 const navigation = [
   { href: "/", label: "خانه" },
-  { href: "/services", label: "خدمات" },
+  { href: "/services", label: "سرویس‌ها" },
   { href: "/compare", label: "مقایسه" },
   { href: "/process", label: "مسیر همکاری" },
   { href: "/about", label: "درباره ما" },

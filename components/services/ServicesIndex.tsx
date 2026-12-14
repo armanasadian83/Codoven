@@ -27,7 +27,7 @@ const taglines: Record<ServiceId, string> = {
   website: "حضور دیجیتال، متصل به جریان کار",
   telegram: "یک مسیر کوتاه‌تر برای کارهای روزمره",
   ai: "هوشمندی در جریان واقعی کار",
-  mobile: "خدمات سازمان، همیشه در دسترس",
+  mobile: "سرویس‌های سازمان، همیشه در دسترس",
   wordpress: "شروعی منعطف، با مدیریتی ساده",
   cms: "محتوا و تیم‌ها، در یک مسیر منظم",
   crm: "رابطه‌ای منظم‌تر با مشتریان",
@@ -62,7 +62,7 @@ export default function ServicesIndex() {
         <div className={styles.collectionHeading}>
           <h2 id="service-collection-title">هر نیاز، یک راهکار مشخص.</h2>
           <p>
-            {new Intl.NumberFormat("fa-IR").format(catalogServices.length)} خدمت
+            {new Intl.NumberFormat("fa-IR").format(catalogServices.length)} سرویس
             تخصصی
           </p>
         </div>
@@ -99,9 +99,9 @@ export default function ServicesIndex() {
                   <Link
                     href={`/services/${service.id}`}
                     className={styles.serviceLink}
-                    aria-label={`مشاهده خدمت ${service.title}`}
+                    aria-label={`مشاهده سرویس ${service.title}`}
                   >
-                    مشاهده خدمت
+                    مشاهده سرویس
                     <ArrowUpLeft size={18} strokeWidth={1.7} aria-hidden="true" />
                   </Link>
                 </article>
